@@ -4,7 +4,7 @@
 | Phase | Title | Status | Verifications / Output |
 |---|---|---|---|
 | Phase 0 | Scaffold, config, and offline demo data | Complete | 9 passed in 23.00s; 120 demo posts generated; report.json smoke run |
-| Phase 1 | Data contract, Fakeddit ingestion, leak-free split | Pending | - |
+| Phase 1 | Data contract, Fakeddit ingestion, leak-free split | Complete | 14 passed in 14.83s; no cluster leakage; demo data grouped-split verified |
 | Phase 2 | Forensic channels (ELA + SRM) and 6 summary statistics | Pending | - |
 | Phase 3 | Synthetic forgery generator (splice, copy-move, erase) | Pending | - |
 | Phase 4 | U-Net mask segmentation (7-channel) | Pending | - |

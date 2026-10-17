@@ -1,30 +1,35 @@
 # Dataset Card: NewsGuard Multimodal Datasets
 
-## Data Contract Schema
-All ingested and synthesized datasets must conform to the unified CSV schema:
-- `id` (str): Unique post identifier.
-- `title` (str): Headline text.
-- `body` (str, optional): Article body or submission selftext.
-- `image_path` (str): Local path to RGB image file.
-- `label6` (int/str): 6-way classification label (0 to 5 in Fakeddit).
-- `label2` (int): Binary label (1 = real/genuine, 0 = fake/manipulated).
-- `source` (str): Subreddit or publication source.
-- `cluster_id` (int): Perceptual hash cluster ID (pHash Hamming distance <= 6).
-- `split` (str): `train` (70%), `val` (15%), or `test` (15%).
+## Overview
+This document tracks datasets utilized in the NewsGuard prototype, class distributions, deduplication metrics, and documented biases.
 
-### Forgery Rows (Augmented)
-- `mask_path` (str): Ground-truth binary segmentation mask (1 = forged pixel, 0 = pristine).
-- `edit_type` (str): `none`, `splice`, `copymove`, or `erase`.
-- `bbox` (str): `[x1, y1, x2, y2]` bounding coordinates.
+## Sources & Licensing
+- **Fakeddit**: Scraped from Reddit communities with 2-way, 3-way, and 6-way credibility labels.
+  - *License*: Strictly non-commercial research use only.
+  - *Download Date*: {{DOWNLOAD_DATE | 2026-10-17}}
+  - *Location*: `data/raw/fakeddit/`
+- **CASIA v2**: Tampered digital image set containing authentic and manipulated images (splicing and copy-move).
+  - *License*: Academic research use only.
+  - *Role*: **Test-only evaluation set**. Never used during training or threshold tuning.
+- **Offline Synthetic Demo Set**:
+  - *Location*: `data/demo/`
+  - *Samples*: 120 posts, 10 exact planted duplicate images.
 
-### Swapped-Pair Rows
-- `id` (str): Pair identifier.
-- `title_post_id` (str): Source post ID for headline text.
-- `image_post_id` (str): Source post ID for image.
-- `match` (int): 1 = original context, 0 = out-of-context mismatch.
-- `split` (str): Inherited split partition.
+## Class Counts per Split (Fakeddit 6-Way)
+| Split | True (0) | Satire (1) | Misleading (2) | Manipulated (3) | False Conn (4) | Imposter (5) | Total |
+|---|---|---|---|---|---|---|---|
+| Train (70%) | {{TRAIN_0 | 14}} | {{TRAIN_1 | 14}} | {{TRAIN_2 | 14}} | {{TRAIN_3 | 14}} | {{TRAIN_4 | 14}} | {{TRAIN_5 | 14}} | {{TRAIN_TOTAL | 84}} |
+| Val (15%) | {{VAL_0 | 3}} | {{VAL_1 | 3}} | {{VAL_2 | 3}} | {{VAL_3 | 3}} | {{VAL_4 | 3}} | {{VAL_5 | 3}} | {{VAL_TOTAL | 18}} |
+| Test (15%) | {{TEST_0 | 3}} | {{TEST_1 | 3}} | {{TEST_2 | 3}} | {{TEST_3 | 3}} | {{TEST_4 | 3}} | {{TEST_5 | 3}} | {{TEST_TOTAL | 18}} |
 
-## Data Sources
-- **Demo Data**: Procedural synthetic shapes and noise generated offline (`data/demo/`).
-- **Fakeddit**: Multi-modal dataset scraped from Reddit. Research use only.
-- **CASIA v2**: Test-only benchmark for digital image splicing and copy-move forgeries.
+## Deduplication & Leakage Safeguards
+- **Perceptual Hash Clustering**: Computed via `imagehash.phash` using inverted prefix bucketing over 8 sub-blocks to achieve sub-quadratic comparison over large image collections.
+- **Clustering Rule**: Images with Hamming distance $\le 6$ are grouped into connected components.
+- **Grouped Split**: Partitions data so that all members of an image cluster reside entirely within a single split (`train`, `val`, or `test`). No cluster ID spans multiple splits.
+- **Title Normalization**: Exact duplicate normalized titles are removed prior to splitting.
+
+## Known Gaps & Limitations
+1. **Language**: English language content only.
+2. **Platform Bias**: Content sourced solely from Reddit; distributions reflect Reddit posting culture and demographic skew.
+3. **Label Noise**: Fakeddit labels are derived from subreddit origins rather than individual investigative fact-checks.
+4. **Synthetic vs Real Edits**: Synthetic forgeries (splicing, copy-move, erase) exhibit sharper statistical boundaries than skilled real-world retouches.

@@ -9,13 +9,18 @@ NewsGuard is a multi-modal news authenticity and image manipulation triage assis
 3. **Consistency Score**: Image-caption semantic consistency score detecting out-of-context pairings.
 4. **Triage Risk Band**: Explainable `Low Risk`, `Review`, or `High Risk` classification listing the exact signals that triggered.
 
-## Architecture
-- **Visual Backbone**: Torchvision ResNet-50 (ImageNet weights, frozen) outputting 2048-D pooled vector and 7x7x2048 patch tokens.
-- **Forensic Channels**: Error Level Analysis (ELA at JPEG quality 90) + 3 Spatial Rich Model (SRM) high-pass filter residuals + 6 statistical descriptors.
-- **Mask Model**: 7-channel input U-Net (`segmentation_models_pytorch` with ResNet-34 encoder) producing 384x384 manipulation heatmaps.
-- **Text Encoder**: Fine-tuned DistilBERT (768-D `[CLS]` token) and TF-IDF + Truncated SVD (128-D) baseline.
-- **Multimodal Fusion**: Cross-attention transformer (2 layers, 4 heads, $d=256$) and deep MLP credibility/consistency heads.
-- **Calibration**: Temperature scaling with 15-bin Expected Calibration Error (ECE) reporting.
+## Dataset Placement
+Place raw Fakeddit TSV files in the directory:
+```
+data/raw/fakeddit/
+  ├── multimodal_train.tsv
+  ├── multimodal_validate.tsv
+  └── multimodal_test_public.tsv
+```
+To run the automated downloader to retrieve images for these TSVs:
+```bash
+python scripts/download_fakeddit_images.py --tsv data/raw/fakeddit/multimodal_validate.tsv --out-dir data/raw/fakeddit/images
+```
 
 ## Setup & Verification
 

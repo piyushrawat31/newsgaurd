@@ -58,9 +58,8 @@ newsguard/
 ## METRICS (computed by ng/eval.py and written to runs/report.json)
 Macro-F1 (2-way and 6-way), AUROC (fake vs genuine), pixel IoU and F1 for masks (synthetic test and CASIA test reported separately, threshold 0.5), out-of-context macro-F1, ECE before and after temperature scaling, p50 and p95 latency per stage and end-to-end, peak RSS memory, robustness drop under JPEG-70, 50 percent resize, 10 percent crop, a screenshot-style border and 5 percent headline typos. report.json also stores git commit, config hash, seeds, package versions, CPU model and the split-file hash.
 
-## TARGETS (pass line on the small hackathon subset)
-2-way macro-F1 >= 0.78, 6-way >= 0.55, AUROC >= 0.85, synthetic IoU >= 0.50, out-of-context macro-F1 >= 0.70, ECE <= 0.08, p95 latency <= 2.0 s, RAM <= 3 GB, robustness drop <= 8 points. If a target is missed, report the real number and the likely cause. Never move the target.
-
+## TARGETS (pass line for the model build)
+2-way macro-F1 >= 0.85, 6-way >= 0.65, AUROC >= 0.90, synthetic IoU >= 0.60, out-of-context macro-F1 >= 0.80, ECE <= 0.05, p95 latency <= 1.5 s, RAM <= 2 GB, robustness drop <= 5 points. If a target is missed, report the real number and the likely cause. Never move the target.
 Acknowledge these rules in five lines, then wait for "start Phase 0".
 
 
