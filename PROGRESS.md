@@ -6,7 +6,7 @@
 | Phase 0 | Scaffold, config, and offline demo data | Complete | 9 passed in 23.00s; 120 demo posts generated; report.json smoke run |
 | Phase 1 | Data contract, Fakeddit ingestion, leak-free split | Complete | 14 passed in 14.83s; no cluster leakage; demo data grouped-split verified |
 | Phase 2 | Synthetic forgery generator (splice, copy-move, erase) | Complete | 19 passed in 16.27s; JPEG shortcut rule verified; forge_examples.png 2x4 grid generated |
-| Phase 3 | Synthetic forgery generator (splice, copy-move, erase) | Pending | - |
+| Phase 3 | Forensic channels (ELA + SRM) and 6 summary statistics | Complete | 26 passed in 21.56s; ELA splice sensitivity verified; forensics_examples.png generated |
 | Phase 4 | U-Net mask segmentation (7-channel) | Pending | - |
 | Phase 5 | Visual & textual representations (ResNet-50 + DistilBERT / TF-IDF SVD) | Pending | - |
 | Phase 6 | Multimodal fusion heads (NumPy baseline & PyTorch MLP) | Pending | - |
