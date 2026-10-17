@@ -1,0 +1,71 @@
+# NewsGuard Centralized Configuration
+# All paths, seeds, thresholds, and hyperparameters must live here.
+
+paths:
+  data_dir: "data"
+  raw_dir: "data/raw"
+  demo_dir: "data/demo"
+  demo_csv: "data/demo/demo_posts.csv"
+  processed_dir: "data/processed"
+  weights_dir: "weights"
+  runs_dir: "runs"
+  report_json: "runs/report.json"
+
+seeds:
+  global_seed: 42
+  torch_seed: 42
+  numpy_seed: 42
+  python_seed: 42
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  phash_hamming_distance: 6
+
+image:
+  encoder_size: 224
+  unet_size: 384
+  jpeg_quality_range: [70, 95]
+  ela_quality: 90
+  ela_scale: 10.0
+
+model:
+  device: "auto"  # auto, cuda, mps, or cpu
+  text_model_name: "distilbert-base-uncased"
+  text_max_length: 48
+  tfidf_svd_dim: 128
+  image_feature_dim: 2048
+  text_feature_dim: 768
+  projection_dim: 256
+  fusion_heads: 4
+  fusion_layers: 2
+  vae_latent_dim: 16
+  vae_patch_size: 64
+  dropout: 0.3
+
+verdict:
+  # Low risk: P(true) >= 0.7 AND no edit region larger than 2 percent of the image AND consistency >= 0.5
+  low_risk:
+    min_p_true: 0.70
+    max_edit_area_fraction: 0.02
+    min_consistency: 0.50
+  # High risk: P(true) < 0.3 OR an edit region with mean probability >= 0.7 OR consistency < 0.2
+  high_risk:
+    max_p_true: 0.30
+    min_edit_mean_prob: 0.70
+    max_consistency: 0.20
+  # Mask binarization threshold
+  mask_threshold: 0.50
+
+calibration:
+  temperature: null  # null until fitted on validation split
+  n_bins: 15
+
+training:
+  batch_size: 16
+  learning_rate: 3.0e-5
+  weight_decay: 1.0e-4
+  epochs: 2
+  smoke_samples: 16
+  smoke_epochs: 1

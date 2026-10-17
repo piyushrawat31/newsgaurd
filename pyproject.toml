@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "newsguard"
+version = "0.1.0"
+description = "Multi-modal news authenticity and manipulation triage analyzer"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "NewsGuard Team" }
+]
+license = { text = "Non-Commercial Research Prototype" }
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scikit-learn>=1.2.0",
+    "torch>=2.1.0",
+    "torchvision>=0.16.0",
+    "transformers>=4.35.0",
+    "segmentation-models-pytorch>=0.3.3",
+    "onnxruntime>=1.16.0",
+    "gradio>=4.0.0",
+    "opencv-python-headless>=4.8.0",
+    "pillow>=10.0.0",
+    "imagehash>=4.3.1",
+    "networkx>=3.0",
+    "psutil>=5.9.0",
+    "pyyaml>=6.0",
+    "matplotlib>=3.7.0",
+    "umap-learn>=0.5.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --strict-markers"

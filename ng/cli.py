@@ -1,0 +1,1 @@
+"""NewsGuard CLI interface."""
