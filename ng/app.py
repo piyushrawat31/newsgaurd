@@ -102,35 +102,37 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       -webkit-font-smoothing: antialiased;
     }
     
-    /* Top Header */
+    /* Top Unified Navbar */
     header {
       background: #ffffff;
       border-bottom: 1px solid var(--card-border);
-      padding: 16px 36px;
+      padding: 10px 32px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
     }
     .brand-icon {
-      width: 44px;
-      height: 44px;
+      width: 36px;
+      height: 36px;
       background: linear-gradient(135deg, #2563eb, #3b82f6);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
-      font-size: 24px;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      border-radius: 8px;
+      font-size: 20px;
     }
     .brand-title {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       color: #0f172a;
       letter-spacing: -0.4px;
@@ -147,10 +149,35 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-radius: 999px;
       border: 1px solid var(--primary-border);
     }
-    .brand-subtitle {
-      font-size: 13px;
+    .header-nav {
+      display: flex;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
       color: var(--text-muted);
-      margin-top: 1px;
+      padding: 7px 18px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
     .header-actions {
       display: flex;
@@ -165,54 +192,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #e2e8f0;
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
     }
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #10b981;
-      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
-    }
-
-    /* Navigation Bar */
-    .nav-tabs {
-      background: #ffffff;
-      border-bottom: 1px solid var(--card-border);
-      padding: 6px 36px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-    }
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-    .tab-btn:hover {
-      color: var(--text);
-      background: #f1f5f9;
-    }
-    .tab-btn.active {
-      color: var(--primary);
-      background: var(--primary-light);
+      animation: pulse 2s infinite;
     }
 
     /* Main Container */
     .container {
-      max-width: 1360px;
+      max-width: 1280px;
       margin: 28px auto;
       padding: 0 24px;
     }
@@ -364,57 +358,58 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     /* Humanized Sample Preset Chips */
+    /* Humanized Sample Preset Chips */
     .presets-label {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
     .preset-chips-list {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
     }
     .preset-chip-btn {
       background: #ffffff;
       border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 10px 14px;
-      text-align: left;
+      border-radius: 999px;
+      padding: 6px 12px;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
       transition: all 0.15s;
     }
     .preset-chip-btn:hover {
       border-color: var(--primary);
-      background: #f8fafc;
-      transform: translateX(2px);
+      background: #eff6ff;
+      color: var(--primary);
+      transform: translateY(-1px);
     }
     .preset-chip-info {
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .preset-chip-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #1e293b;
-      display: flex;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
     }
     .preset-chip-desc {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-      max-width: 320px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      display: none;
     }
     .chip-tag {
       font-size: 11px;
@@ -796,47 +791,39 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 </head>
 <body>
 
-  <!-- Top Header with Accessible System Subtitle -->
+  <!-- Top Unified Header & Minimal Navigation Bar -->
   <header>
     <div class="brand-group">
       <div class="brand-icon">🛡️</div>
       <div>
         <div class="brand-title">
           NewsGuard
-          <span class="badge-tag">Fact-Checking AI</span>
+          <span class="badge-tag">Fact-Checker</span>
         </div>
-        <div class="brand-subtitle">
-          Verify authenticity of news headlines and photos in seconds &bull; 
-          <span style="opacity: 0.8;">NewsGuard Triage Assistant</span>
-        </div>
+        <div style="font-size: 11px; color: var(--text-muted); display: none;">NewsGuard Triage Assistant</div>
       </div>
     </div>
+
+    <!-- Center Navigation: Only 3 Clean Tabs -->
+    <nav class="header-nav">
+      <button class="tab-btn active" onclick="switchTab('analyze')">
+        🔍 Verify Claim
+      </button>
+      <button class="tab-btn" onclick="switchTab('benchmarks')">
+        📊 Benchmarks
+      </button>
+      <button class="tab-btn" onclick="switchTab('about')">
+        ℹ️ How It Works
+      </button>
+    </nav>
+
     <div class="header-actions">
       <div class="status-pill">
         <span class="status-dot"></span>
-        Engine Active &bull; Port 7860
+        Local PyTorch (Port 7860)
       </div>
     </div>
   </header>
-
-  <!-- Clean Navigation Bar -->
-  <nav class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab('analyze')">
-      🔍 Verify Story
-    </button>
-    <button class="tab-btn" onclick="switchTab('presets')">
-      📰 Demo Cases
-    </button>
-    <button class="tab-btn" onclick="switchTab('benchmarks')">
-      📊 Benchmarks
-    </button>
-    <button class="tab-btn" onclick="switchTab('learn')">
-      🧪 Research Lab
-    </button>
-    <button class="tab-btn" onclick="switchTab('about')">
-      ℹ️ How It Works
-    </button>
-  </nav>
 
   <div class="container">
 
@@ -844,13 +831,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div id="tab-analyze" class="tab-content active">
       <div class="grid-main">
         
-        <!-- Left Column: Input Form & Quick Sample Stories -->
+        <!-- Left Column: Single Clean Verification Card -->
         <div>
-          <!-- Story Input Card -->
           <div class="card">
             <div class="card-header">
               <div class="card-title">📝 Check a News Story</div>
               <div class="card-hint">Analyze Claim • Multimodal News Verification</div>
+            </div>
+
+            <!-- 1-Click Test Cases -->
+            <div style="margin-bottom: 16px;">
+              <div class="presets-label">
+                <span>⚡ 1-Click Test Cases:</span>
+              </div>
+              <div class="preset-chips-list" id="quick-preset-btns">
+                <!-- Populated dynamically via JS -->
+              </div>
             </div>
 
             <!-- Headline Input -->
@@ -882,43 +878,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <!-- Main Verify Button -->
             <button class="btn-verify" id="btn-analyze" onclick="runAnalysis()">
               <span>✨ Verify Authenticity</span>
-              <span style="font-size: 11px; opacity: 0.8; font-weight: normal;">(Run Triage Analysis)</span>
+              <span style="font-size: 11px; opacity: 0.8; font-weight: normal;">(Run Analysis)</span>
             </button>
-          </div>
-
-          <!-- Quick Sample Stories -->
-          <div class="card">
-            <div class="presets-label">
-              <span>⚡ Try a Sample Story (1-Click Test):</span>
-            </div>
-            <div class="preset-chips-list" id="quick-preset-btns">
-              <!-- Populated dynamically via JS -->
-            </div>
           </div>
         </div>
 
         <!-- Right Column: Verification Results & Visual Evidence -->
         <div>
-          <!-- Empty State: Welcoming guidance before analysis -->
+          <!-- Empty State: Clean Minimal Placeholder -->
           <div class="empty-welcome-card" id="result-placeholder">
-            <div class="empty-icon">🛡️</div>
-            <div class="empty-title">Ready to Verify News Authenticity</div>
+            <div class="empty-icon">🔍</div>
+            <div class="empty-title">Ready to Verify News Story</div>
             <div class="empty-desc">
-              Submit a headline and photo on the left, or click any of the sample stories below to see how NewsGuard identifies altered photos, swapped captions, and deceptive claims.
-            </div>
-            <div class="features-grid">
-              <div class="feature-item">
-                <div class="feature-item-title">🔍 Image Tampering</div>
-                <div class="feature-item-desc">Detects if faces, people, or objects were inserted or modified.</div>
-              </div>
-              <div class="feature-item">
-                <div class="feature-item-title">🤝 Context Alignment</div>
-                <div class="feature-item-desc">Checks whether the photo actually depicts what the headline claims.</div>
-              </div>
-              <div class="feature-item">
-                <div class="feature-item-title">💡 Plain Explanations</div>
-                <div class="feature-item-desc">Clear, human-readable reasons with zero robotic jargon.</div>
-              </div>
+              Submit a headline and photo on the left, or click any 1-click test case above to run multimodal analysis.
             </div>
           </div>
 
@@ -1382,17 +1354,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const meta = PRESET_META[ex.id] || { badge: "Sample", tagClass: "real", icon: "📄", desc: ex.name };
         
         quickHtml += `
-          <button class="preset-chip-btn" onclick="loadPreset(${ex.id})">
-            <div class="preset-chip-info">
-              <div class="preset-chip-title">
-                <span>${meta.icon}</span>
-                <span>${meta.badge}: ${ex.name.replace(/^(Genuine Case \d|Synthetic Splice|CASIA Style Forgery|Swapped Out-of-Context|Satire Post)$/, function(m) {
-                  return m.replace('Genuine Case 1', 'Mars Rover').replace('Genuine Case 2', 'Bronze Age').replace('Synthetic Splice', 'Spliced Summit').replace('CASIA Style Forgery', 'Park Predator').replace('Swapped Out-of-Context', 'Reused Flood').replace('Satire Post', 'City Compliments');
-                })}</span>
-              </div>
-              <div class="preset-chip-desc">${ex.headline}</div>
-            </div>
-            <span class="chip-tag ${meta.tagClass}">${meta.badge}</span>
+          <button class="preset-chip-btn" onclick="loadPreset(${ex.id})" title="${ex.headline}">
+            <span>${meta.icon}</span>
+            <span>${meta.badge}: ${ex.name.replace(/^(Genuine Case \d|Synthetic Splice|CASIA Style Forgery|Swapped Out-of-Context|Satire Post)$/, function(m) {
+              return m.replace('Genuine Case 1', 'Mars Rover').replace('Genuine Case 2', 'Bronze Age').replace('Synthetic Splice', 'Spliced Summit').replace('CASIA Style Forgery', 'Park Predator').replace('Swapped Out-of-Context', 'Reused Flood').replace('Satire Post', 'Satire');
+            })}</span>
           </button>`;
 
         fullHtml += `
