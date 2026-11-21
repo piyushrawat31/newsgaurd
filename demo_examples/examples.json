@@ -1,35 +1,35 @@
 [
   {
     "id": 1,
-    "name": "Genuine Case 1",
-    "headline": "NASA rover discovers geological formations in Martian crater",
+    "name": "Diplomatic Summit",
+    "headline": "Diplomatic Summit: Delegates assemble for international treaty talks",
     "image": "example_1_genuine.png",
     "type": "genuine"
   },
   {
     "id": 2,
-    "name": "Genuine Case 2",
-    "headline": "Archaeological team unearths preserved Bronze Age artifacts in valley",
+    "name": "Cathedral Chalice",
+    "headline": "Historic Cathedral in Valencia preserves ancient chalice artifact",
     "image": "example_2_genuine.png",
     "type": "genuine"
   },
   {
     "id": 3,
-    "name": "Synthetic Splice",
-    "headline": "Celebrity secretly spotted at emergency government summit",
+    "name": "Marine Splicing",
+    "headline": "Deep-sea exploration team documents cold-water marine discovery",
     "image": "example_3_splice.jpg",
     "type": "splice"
   },
   {
     "id": 4,
-    "name": "CASIA Style Forgery",
-    "headline": "Rare predator sighted inside urban city park according to viral photo",
+    "name": "CASIA Forgery",
+    "headline": "Underwater survey locates sunken pirate treasure in coastal waters",
     "image": "example_4_casia_forgery.jpg",
     "type": "manipulated"
   },
   {
     "id": 5,
-    "name": "Swapped Out-of-Context",
+    "name": "Reused Flood",
     "headline": "Catastrophic flash floods destroy downtown streets yesterday afternoon",
     "image": "example_5_swapped.png",
     "type": "swapped"
@@ -37,7 +37,7 @@
   {
     "id": 6,
     "name": "Satire Post",
-    "headline": "City council passes ordinance replacing municipal currency with compliments",
+    "headline": "Satire Report: Historic figure benefited from family connections in ancient times",
     "image": "example_6_satire.png",
     "type": "satire"
   }

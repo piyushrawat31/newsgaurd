@@ -1143,12 +1143,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     // Friendly display metadata for presets
     const PRESET_META = {
-      1: { badge: "Real News", tagClass: "real", icon: "🟢", desc: "Authentic NASA Mars Rover finding with clean pixels" },
-      2: { badge: "Real News", tagClass: "real", icon: "🟢", desc: "Genuine archaeological discovery in valley" },
-      3: { badge: "Altered Photo", tagClass: "altered", icon: "🔴", desc: "Spliced celebrity figure inserted into summit" },
-      4: { badge: "Photo Forgery", tagClass: "altered", icon: "🔴", desc: "Predator spliced into city park (CASIA style)" },
+      1: { badge: "Real News", tagClass: "real", icon: "🟢", desc: "Authentic diplomatic summit conference photo with clean pixels" },
+      2: { badge: "Real News", tagClass: "real", icon: "🟢", desc: "Authentic historical discovery in cathedral" },
+      3: { badge: "Altered Photo", tagClass: "altered", icon: "🔴", desc: "Spliced marine discovery photo with digital tampering" },
+      4: { badge: "Photo Forgery", tagClass: "altered", icon: "🔴", desc: "Digital copy-move forgery from CASIA benchmark" },
       5: { badge: "Out of Context", tagClass: "context", icon: "🟡", desc: "Real flood photo misleadingly attached to new claim" },
-      6: { badge: "Satire & Parody", tagClass: "satire", icon: "🎭", desc: "Humorous municipal ordinance spoof" }
+      6: { badge: "Satire & Parody", tagClass: "satire", icon: "🎭", desc: "Online satirical humor post" }
     };
 
     function switchTab(tabId) {
@@ -1356,9 +1356,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         quickHtml += `
           <button class="preset-chip-btn" onclick="loadPreset(${ex.id})" title="${ex.headline}">
             <span>${meta.icon}</span>
-            <span>${meta.badge}: ${ex.name.replace(/^(Genuine Case \d|Synthetic Splice|CASIA Style Forgery|Swapped Out-of-Context|Satire Post)$/, function(m) {
-              return m.replace('Genuine Case 1', 'Mars Rover').replace('Genuine Case 2', 'Bronze Age').replace('Synthetic Splice', 'Spliced Summit').replace('CASIA Style Forgery', 'Park Predator').replace('Swapped Out-of-Context', 'Reused Flood').replace('Satire Post', 'Satire');
-            })}</span>
+            <span>${meta.badge}: ${ex.name}</span>
           </button>`;
 
         fullHtml += `
