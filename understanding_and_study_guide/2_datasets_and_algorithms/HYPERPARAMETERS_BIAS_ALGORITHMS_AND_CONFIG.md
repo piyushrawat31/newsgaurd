@@ -27,7 +27,7 @@ This guide provides an exhaustive mathematical and architectural reference for t
 | | Dropout ($p$) | $0.35$ | Injected after hidden layers (512, 256, 128); prevents co-adaptation of features on tabular projections. |
 | | Epochs ($E$) | $25$ | Cosine Annealing learning rate scheduler decays learning rate smoothly over 25 epochs. |
 | | Batch Size ($B$) | $32$ | High gradient frequency balances training speed and gradient variance across 1,920 fold samples. |
-| | Cross-Validation ($K$) | $5$ Folds | Stratified 5-Fold CV partitions all 2,400 samples into 5 balanced folds (480 val each). |
+| | Cross-Validation ($K$) | $5$ Folds | Stratified 5-Fold CV partitions samples into 5 balanced folds with zero data leakage. |
 | | Feature Jittering ($\sigma$) | $0.015$ | Gaussian feature perturbation added during training to prevent memorization of proper nouns. |
 | | Ensemble Aggregation | Soft Voting | Averages softmax probabilities across all 5 fold heads: $\bar{P}(y=c \mid x) = \frac{1}{5}\sum_{k=0}^4 P_k(y=c \mid x)$. |
 | **ConsistencyHead** | Learning Rate ($\eta$) | $1.0 \times 10^{-3}$ | Optimal for 256-D linear projection layers mapping ResNet (2048) and DistilBERT (768) embeddings. |

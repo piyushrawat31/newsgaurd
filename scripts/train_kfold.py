@@ -56,17 +56,17 @@ def run_kfold_training(
         raise FileNotFoundError(f"Missing cache: {cache_path}")
 
     with np.load(cache_path, allow_pickle=True) as data:
-        img_pca = data["image_pca"].astype(np.float32)       # (2400, 128)
-        txt_tfidf = data["text_tfidf"].astype(np.float32)    # (2400, 128)
-        f_stats = data["forensic_stats"].astype(np.float32)  # (2400, 6)
-        label6 = data["label6"].astype(np.int64)             # (2400,)
-        label2 = data["label2"].astype(np.int64)             # (2400,)
-        splits = data["splits"]                              # (2400,)
-        resnet_vecs = data["vecs"].astype(np.float32)        # (2400, 2048)
-        text_cls = data["text_cls"].astype(np.float32)       # (2400, 768)
+        img_pca = data["image_pca"].astype(np.float32)       # (N, 128)
+        txt_tfidf = data["text_tfidf"].astype(np.float32)    # (N, 128)
+        f_stats = data["forensic_stats"].astype(np.float32)  # (N, 6)
+        label6 = data["label6"].astype(np.int64)             # (N,)
+        label2 = data["label2"].astype(np.int64)             # (N,)
+        splits = data["splits"]                              # (N,)
+        resnet_vecs = data["vecs"].astype(np.float32)        # (N, 2048)
+        text_cls = data["text_cls"].astype(np.float32)       # (N, 768)
 
     # Construct the canonical 262-D multimodal feature vector
-    X = np.concatenate([img_pca, txt_tfidf, f_stats], axis=1)  # (2400, 262)
+    X = np.concatenate([img_pca, txt_tfidf, f_stats], axis=1)  # (N, 262)
     n_samples = len(X)
     print(f"Loaded dataset: X={X.shape}, label6={label6.shape}, label2={label2.shape}")
 

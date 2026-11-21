@@ -69,7 +69,7 @@ newsguard/
 │   └── vision.py             # 7-channel ResNet-34 U-Net segmentation model
 ├── data/
 │   ├── raw/                  # Official Fakeddit benchmark TSVs
-│   ├── demo/                 # 240 authentic news images, demo_posts.csv, swapped pairs, masks
+│   ├── demo/                 # 17,958 authentic news images, demo_posts.csv (12k rows), swapped pairs
 │   └── cache/                # Precomputed ResNet-50, DistilBERT, and forensic features
 ├── demo_examples/            # Standardized evaluation test cases
 ├── docs/                     # Dataset card, model card, benchmarks, and architecture figures
@@ -109,10 +109,9 @@ The `data/` folder is organized into 3 directories:
 
 1. **`data/raw/`**: Official Fakeddit benchmark TSV splits (`multimodal_train.tsv`, `multimodal_validate.tsv`, `multimodal_test_public.tsv`).
 2. **`data/demo/`**: Curated operational dataset:
-   - `images/`: 240 authentic news photos (`fakeddit_0.jpg` to `fakeddit_239.jpg`) balanced across 6 classes (40 per class).
-   - `demo_posts.csv`: Post IDs, headlines, 2-way and 6-way ground-truth labels.
-   - `swapped_pairs.csv`: 168 matched vs. swapped image-headline pairs for out-of-context testing.
-   - `forgery/`: Pixel-accurate tampering masks.
+   - `images/`: 17,958 authentic news photos (`fakeddit_{id}.jpg`) downloaded directly from verified source URLs.
+   - `demo_posts.csv`: Master data contract of **12,000 balanced samples** (2,000 per class across all 6 classes).
+   - `swapped_pairs.csv`: 12,000 matched vs. swapped image-headline pairs for out-of-context testing.
 3. **`data/cache/`**: Pre-extracted feature representations (`cached_features.npz`) containing 2048-D ResNet-50 vectors, 768-D DistilBERT [CLS] tokens, 128-D PCA features, 128-D TF-IDF SVD features, and 6-D ELA statistics.
 
 To download images from Fakeddit URLs:
@@ -146,17 +145,24 @@ python scripts/train_heads.py --config config.yaml
 ```
 Outputs: `weights/baseline_numpy.npz`, `weights/head_mlp.pt`, `weights/head_consistency.pt`, `weights/head_cross.pt`
 
-### Step 4: Train ConvVAE Hard Example Generator
+### Step 4: Stratified 5-Fold Cross-Validation
+Trains 5 fold ensemble checkpoints with class weighting and out-of-fold metrics:
+```bash
+python scripts/train_kfold.py
+```
+Outputs: `weights/head_mlp_fold0.pt` through `weights/head_mlp_fold4.pt` (and updates canonical `weights/head_mlp.pt`).
+
+### Step 5: Train ConvVAE Hard Example Generator
 Trains the patch generator and creates hard examples:
 ```bash
 python scripts/train_vae.py --config config.yaml --smoke
 ```
 Output: `weights/vae.pt`
 
-### Step 5: Full Benchmark Evaluation
+### Step 6: Full Benchmark Evaluation
 Evaluates all models and writes `runs/report.json`:
 ```bash
-python -m ng.eval --n 240
+python -m ng.eval
 ```
 
 ---

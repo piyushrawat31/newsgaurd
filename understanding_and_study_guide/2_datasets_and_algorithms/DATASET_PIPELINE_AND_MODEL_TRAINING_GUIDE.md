@@ -55,19 +55,19 @@ The data transformation from raw web data to production weights follows seven di
 [Clean URL & Metadata Pool]
        │
        ▼ (Step 2: Multi-Threaded Image Download & PIL Verification)
-[2,400 Verified JPEGs (400 per class balanced)]
+[12,000 Verified JPEGs (2,000 per class balanced across 17,958 images on disk)]
        │
        ▼ (Step 3: 64-Bit DCT pHash Clustering & Grouped Partitioning)
-[Leak-Free Splits: 1,680 Train / 360 Val / 360 Test]
+[Leak-Free Splits: 8,400 Train / 1,800 Val / 1,800 Test]
        │
        ▼ (Step 4: Matched & Swapped Contrastive Pair Generation)
-[2,400 Swapped Caption Pairs]
+[12,000 Swapped Caption Pairs]
        │
        ▼ (Step 5: Multimodal Feature Precomputation & Train-Only Fitting)
 [ResNet-50 2048-D, DistilBERT 768-D, PCA 128-D, SVD 128-D, ELA/SRM 6-D]
        │
        ▼ (Step 6: Supervised Model Training on Train Split)
-[NumPy Baseline, PyTorch MLP, ConsistencyHead, CrossFusion, U-Net]
+[NumPy Baseline, PyTorch MLP, Stratified 5-Fold Ensemble, ConsistencyHead, CrossFusion, U-Net]
        │
        ▼ (Step 7: Calibration & Held-Out Test Evaluation)
 [L-BFGS Temperature Scaling & Unbiased Test Metrics in report.json]
@@ -79,18 +79,18 @@ The data transformation from raw web data to production weights follows seven di
 * Apply `drop_duplicate_titles()` to eliminate redundant text records.
 
 ### Step 2: Multi-Threaded Image Download & PIL Verification
-* Download real images using a multi-threaded pool (`ThreadPoolExecutor(max_workers=32)`).
+* Download real images using a multi-threaded pool (`ThreadPoolExecutor(max_workers=48)`).
 * Validate each payload through PIL: ensure dimensions $\ge 64 \times 64$, convert palettes to standard 3-channel RGB, discard truncated payloads, and save cleanly as JPEG at quality 90 into `data/demo/images/fakeddit_{id}.jpg`.
-* Enforce strict class balancing: acquire exactly **400 verified samples per class** across all 6 classes (total: **2,400 authentic samples**).
+* Enforce strict class balancing: acquire exactly **2,000 verified samples per class** across all 6 classes (total: **12,000 authentic samples**).
 
 ### Step 3: Leak-Free Grouped Splitting via Perceptual Hashing
-* Compute 64-bit DCT perceptual hashes (`imagehash.phash`) across all 2,400 downloaded images.
+* Compute 64-bit DCT perceptual hashes (`imagehash.phash`) across all downloaded images.
 * Group near-duplicate images with Hamming distance $\le 6$ into distinct clusters (`cluster_id`).
-* Execute `grouped_split()` with ratio **70% Train (1,680), 15% Validation (360), 15% Test (360)**.
+* Execute `grouped_split()` with ratio **70% Train (8,400), 15% Validation (1,800), 15% Test (1,800)**.
 * Guarantee: All members of an image cluster remain strictly within a single split. Zero visual leakage exists between train, val, and test.
 
 ### Step 4: Contrastive Pair Generation for Out-of-Context Detection
-* Construct `data/demo/swapped_pairs.csv` with 2,400 image-caption pairs:
+* Construct `data/demo/swapped_pairs.csv` with 12,000 image-caption pairs:
   * **50% Matched Pairs (Label 0)**: Authentic headline paired with its original authentic image.
   * **50% Swapped Pairs (Label 1)**: Authentic headline paired with an authentic image from a different article (same split, distinct cluster).
 
@@ -165,27 +165,18 @@ data/
 
 ### 2. `data/demo/` (Verified Authentic Offline Data Contract)
 * **What is stored here**:
-  * `images/`: 2,400 authentic, downloaded, and verified JPEG files (`fakeddit_{id}.jpg`), exactly 400 per class.
-  * `demo_posts.csv`: Master data contract table (2,400 rows) with verified filepaths, headlines, labels, cluster IDs, and leak-free split assignments (`train`, `val`, `test`).
-  * `swapped_pairs.csv`: 2,400 contrastive pairs (1,200 matched, 1,200 swapped) used specifically for training and testing out-of-context consistency detection.
-  * `forgery/`: 60 spliced, copy-moved, and untouched twin images, ground-truth binary masks, and `forgery_contract.csv` for U-Net segmentation training.
+  * `images/`: 17,958 authentic, downloaded, and verified JPEG files (`fakeddit_{id}.jpg`).
+  * `demo_posts.csv`: Master data contract table (**12,000 rows, exactly 2,000 per class**) with verified filepaths, headlines, labels, cluster IDs, and leak-free split assignments (`train`: 8,400, `val`: 1,800, `test`: 1,800).
+  * `swapped_pairs.csv`: 12,000 contrastive pairs (6,000 matched, 6,000 swapped) used specifically for training and testing out-of-context consistency detection.
 * **Why it exists**:
   * Provides a 100% self-contained, reproducible, local dataset. Once downloaded, any engineer or evaluator can run data loading, model training, unit tests, and full inference completely offline without any internet connection.
 
 ### 3. `data/cache/` (Precomputed High-Dimensional Embeddings)
 * **What is stored here**:
-  * `cached_features.npz`: Unified compressed NumPy archive containing arrays for all 2,400 samples:
-    * `vecs`: Shape `(2400, 2048)` (ResNet-50 visual features).
-    * `patches`: Shape `(2400, 49, 2048)` (ResNet-50 spatial tokens).
-    * `text_cls`: Shape `(2400, 768)` (DistilBERT contextual embeddings).
-    * `text_tfidf`: Shape `(2400, 128)` (Truncated SVD text projections).
-    * `image_pca`: Shape `(2400, 128)` (PCA image projections).
-    * `forensic_stats`: Shape `(2400, 6)` (ELA and SRM statistics).
-    * `label6`, `label2`, `splits`, `ids`: Metadata vectors.
-  * Individual `{post_id}.npz`: Per-sample cached arrays for random-access sample lookups.
-  * `fitted_transforms.joblib`: The frozen Scikit-Learn TF-IDF pipeline and PCA model fitted strictly on the 1,680 training samples.
+  * Individual `{post_id}.npz`: Per-sample cached arrays containing `vecs` (ResNet-50 2048-D), `patches` (49x2048 tokens), `text_cls` (DistilBERT 768-D), `text_tfidf` (Truncated SVD 128-D), `image_pca` (PCA 128-D), and `forensic_stats` (6-D).
+  * `fitted_transforms.joblib`: The frozen Scikit-Learn TF-IDF pipeline and PCA model fitted strictly on the training partition.
 * **Why it exists**:
-  * **Compute and Time Efficiency**: Forward passes through ResNet-50 and DistilBERT require significant GPU computation. By extracting and serializing features once, downstream models (NumPy baseline, PyTorch dual-head MLP, ConsistencyHead, CrossFusion) train in seconds rather than hours.
+  * **Compute and Time Efficiency**: Forward passes through ResNet-50 and DistilBERT require significant GPU computation. By extracting and serializing features once, downstream models (NumPy baseline, PyTorch dual-head MLP, Stratified 5-Fold, ConsistencyHead, CrossFusion) train in seconds rather than hours.
   * **Zero Redundant Passes**: Prevents repeated disk I/O and GPU memory pressure during hyperparameter tuning, ablation experiments, and unit testing.
 
 ---
@@ -195,8 +186,8 @@ data/
 | Step | Operation | Input Artifact | Output Artifact | Key Hyperparameters / Verification |
 | :---: | :--- | :--- | :--- | :--- |
 | **1** | Filter & Sample | `data/raw/fakeddit/*.tsv` | In-memory candidate pool | Drop empty titles, drop duplicate headlines |
-| **2** | Parallel Download | Candidate URLs | `data/demo/images/*.jpg` | 32 threads, 3s timeout, PIL RGB conversion, 400/class |
-| **3** | pHash Partition | Downloaded images | `data/demo/demo_posts.csv` | 64-bit DCT pHash, Hamming dist $\le 6$, 70/15/15 split |
+| **2** | Parallel Download | Candidate URLs | `data/demo/images/*.jpg` | 48 threads, 3s timeout, PIL RGB conversion, 2,000/class |
+| **3** | pHash Partition | Downloaded images | `data/demo/demo_posts.csv` | 64-bit DCT pHash, Hamming dist $\le 6$, 70/15/15 split (8400/1800/1800) |
 | **4** | Swapped Pairs | `demo_posts.csv` | `data/demo/swapped_pairs.csv` | 50% matched, 50% swapped, zero cross-cluster leakage |
 | **5** | Feature Caching | Images & Headlines | `data/cache/cached_features.npz` | ResNet-50 (2048-D), DistilBERT (768-D), PCA/SVD (128-D) |
 | **6** | Model Training | Cached features & pairs | `weights/*.pt`, `*.npz` | AdamW / Momentum SGD, balanced cross-entropy |
