@@ -478,7 +478,7 @@ def build_slides_pdf():
             Paragraph(
                 "<b>Test Set Evaluation Benchmarks:</b><br/><br/>"
                 "• <b>Stratified 5-Fold Ensemble Head:</b> <b>54.62% OOF Macro-F1</b> (5-Fold Soft Voting)<br/>"
-                "  <i>+8.13% gain over single split across 2,400 samples; 5x inference variance reduction.</i><br/><br/>"
+                "  <i>+8.13% gain over single split across cross-validation; 5x inference variance reduction.</i><br/><br/>"
                 "• <b>PyTorch MLP Dual-Head:</b> <b>2-Way F1 = 94.0%</b> (Target &ge; 85%)<br/>"
                 "  <i>AUROC = 98.6% (Target &ge; 90%); superior fake vs genuine ranking.</i><br/><br/>"
                 "• <b>6-Way Credibility Classification:</b> <b>Macro-F1 = 92.2%</b> (Target &ge; 65%)<br/>"

@@ -6,10 +6,10 @@ This document details the exact empirical performance metrics, 3-part data parti
 
 ## 1. The 3-Part Data Splitting Scheme (70% / 15% / 15%)
 
-NewsGuard enforces a rigorous 3-way data partition configured in `config.yaml`. Across the **240 balanced authentic news posts** (40 samples per class across all 6 credibility classes), the data is partitioned as follows:
-- **Training Set (70% — 168 posts, 28 per class)**: Parameter optimization for the 7-channel ResNet-34 U-Net, Multimodal Dual-Head MLP, CrossFusion Attention Transformer, Out-of-Context Consistency Head, and ConvVAE generator.
-- **Validation Set (15% — 36 posts, 6 per class)**: Evaluates out-of-sample loss, optimizes the post-hoc **Temperature Scaling** parameter ($T$) via L-BFGS, and tunes decision thresholds.
-- **Test Set (15% — 36 posts, 6 per class)**: Final untouched evaluation across all 6 credibility classes, authentic claim-image pairs, and out-of-context caption swaps.
+NewsGuard enforces a rigorous 3-way data partition configured in `config.yaml`. Across the **12,000 balanced authentic news posts** (2,000 samples per class across all 6 credibility classes), the data is partitioned as follows:
+- **Training Set (70% — 8,400 posts, 1,400 per class)**: Parameter optimization for the 7-channel ResNet-34 U-Net, Multimodal Dual-Head MLP, CrossFusion Attention Transformer, Out-of-Context Consistency Head, and ConvVAE generator.
+- **Validation Set (15% — 1,800 posts, 300 per class)**: Evaluates out-of-sample loss, optimizes the post-hoc **Temperature Scaling** parameter ($T$) via L-BFGS, and tunes decision thresholds.
+- **Test Set (15% — 1,800 posts, 300 per class)**: Final untouched evaluation across all 6 credibility classes, authentic claim-image pairs, and out-of-context caption swaps.
 
 ### Leakage-Free Splitting Protocol:
 1. **Perceptual Hash Clustering (`imagehash.phash`)**: Images with Hamming distance $\le 6$ are grouped into connected components.
@@ -23,7 +23,7 @@ The `data/` directory is organized into 3 core folders:
 ```
 data/
 ├── raw/             # Official Fakeddit benchmark TSVs (multimodal_train.tsv, etc.)
-├── demo/            # 240 authentic news images (fakeddit_*.jpg), demo_posts.csv, swapped_pairs.csv, forgery masks
+├── demo/            # 17,958 authentic news images (fakeddit_*.jpg), demo_posts.csv (12,000 rows), swapped_pairs.csv
 ├── cache/           # Precomputed ResNet-50 (2048-D) & DistilBERT (768-D) embeddings (cached_features.npz)
 └── SOURCES.md       # Provenance, licensing, and schema documentation
 ```

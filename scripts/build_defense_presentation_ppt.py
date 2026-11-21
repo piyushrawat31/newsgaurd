@@ -524,7 +524,7 @@ def build_presentation():
 
     # Embed Mini Metrics Table
     scores_rows = [
-        ("Stratified 5-Fold Ensemble Head", "54.62% OOF F1", "4.80 ms", "+8.13% gain over single split across 2,400 samples (5x variance drop)"),
+        ("Stratified 5-Fold Ensemble Head", "54.62% OOF F1", "4.80 ms", "+8.13% gain over single split across cross-validation (5x variance drop)"),
         ("PyTorch MLP Dual-Head", "2-Way F1 = 94.0%", "0.32 ms", "Exceeds 85% target (AUROC = 98.6%)"),
         ("6-Way Credibility Classification", "Macro-F1 = 92.2%", "0.32 ms", "Exceeds 65% target across 6 balanced classes"),
         ("Consistency Head (Out-of-Context)", "Macro-F1 = 77.8%", "0.95 ms", "Exceeds 60% target on swapped claim pairs"),

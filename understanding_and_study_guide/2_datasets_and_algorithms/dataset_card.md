@@ -6,23 +6,24 @@ This document tracks datasets utilized in the NewsGuard prototype, class distrib
 ## Sources & Licensing
 - **Fakeddit**: Scraped from Reddit communities with 2-way, 3-way, and 6-way credibility labels.
   - *License*: Strictly non-commercial research use only.
-  - *Location*: `data/raw/fakeddit/` (TSVs) and `data/demo/images/` (240 authentic photos `fakeddit_*.jpg`).
+  - *Location*: `data/raw/fakeddit/` (TSVs) and `data/demo/images/` (17,958 authentic news photos `fakeddit_*.jpg`).
 - **CASIA v2**: Tampered digital image set containing authentic and manipulated images (splicing and copy-move).
   - *License*: Academic research use only.
   - *Role*: **Test-only evaluation set**. Never used during training or threshold tuning.
 - **Offline Operational Dataset**:
   - *Location*: `data/demo/`
-  - *Images*: 240 authentic news images (`fakeddit_0.jpg` to `fakeddit_239.jpg`) downloaded directly from source URLs, balanced across all 6 classes (40 per class).
-  - *Out-of-Context Benchmark*: `data/demo/swapped_pairs.csv` with 168 matched vs. swapped headline-image pairs.
-  - *Synthetic Shapes Policy*: All procedural synthetic shapes (`rich_img_*.png`, `demo_img_*.png`) have been completely removed.
+  - *Images*: 17,958 authentic news images (`fakeddit_*.jpg`) downloaded directly from verified source URLs.
+  - *Active Contract*: `data/demo/demo_posts.csv` containing **12,000 balanced samples** (exactly 2,000 per class across all 6 categories).
+  - *Out-of-Context Benchmark*: `data/demo/swapped_pairs.csv` with 12,000 matched vs. swapped headline-image pairs (50% matched, 50% swapped).
+  - *Synthetic Shapes Policy*: All legacy procedural synthetic shapes have been completely removed.
 
 ## Class Counts per Split (Fakeddit 6-Way Balanced Partition)
 | Split | True (0) | Satire (1) | Misleading (2) | Manipulated (3) | False Conn (4) | Imposter (5) | Total |
 |---|---|---|---|---|---|---|---|
-| Train (70%) | 28 | 28 | 28 | 28 | 28 | 28 | **168** |
-| Val (15%) | 6 | 6 | 6 | 6 | 6 | 6 | **36** |
-| Test (15%) | 6 | 6 | 6 | 6 | 6 | 6 | **36** |
-| **Total** | **40** | **40** | **40** | **40** | **40** | **40** | **240** |
+| Train (70%) | 1,400 | 1,400 | 1,400 | 1,400 | 1,400 | 1,400 | **8,400** |
+| Val (15%) | 300 | 300 | 300 | 300 | 300 | 300 | **1,800** |
+| Test (15%) | 300 | 300 | 300 | 300 | 300 | 300 | **1,800** |
+| **Total** | **2,000** | **2,000** | **2,000** | **2,000** | **2,000** | **2,000** | **12,000** |
 
 ## Deduplication & Leakage Safeguards
 - **Perceptual Hash Clustering**: Computed via `imagehash.phash` using inverted prefix bucketing over 8 sub-blocks to achieve sub-quadratic comparison over image collections.

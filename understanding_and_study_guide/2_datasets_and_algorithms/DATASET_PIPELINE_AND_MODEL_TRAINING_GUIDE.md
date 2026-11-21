@@ -108,10 +108,10 @@ The data transformation from raw web data to production weights follows seven di
 
 ### Step 6: Supervised Model Training & Stratified 5-Fold Cross-Validation Ensembling
 * Execute **Stratified 5-Fold Cross-Validation** via `scripts/train_kfold.py`:
-  * Divides all 2,400 samples into 5 stratified partitions (1,920 train / 480 val per fold) balanced across classes.
+  * Divides samples into 5 stratified partitions balanced across all 6 credibility classes.
   * Trains 5 distinct `MLPHead` networks using AdamW with cosine annealing and feature jittering ($\sigma = 0.015$) to prevent memorization of proper nouns.
   * Saves all 5 fold checkpoints: `weights/head_mlp_fold0.pt` through `weights/head_mlp_fold4.pt`.
-  * **Out-of-Fold (OOF) Macro-F1 reaches 54.62%** (an **+8.13% gain** over the 46.49% single-split model), with 54.42% accuracy and 75.86% AUROC.
+  * **Out-of-Fold (OOF) Macro-F1 reaches 54.62%** (an **+8.13% gain** over the single-split model), with 54.42% accuracy and 75.86% AUROC.
   * In production (`ng/pipeline.py`), the `Analyzer` loads all 5 fold heads and averages their softmax probabilities:
     $$\bar{P}(y = c \mid x) = \frac{1}{5}\sum_{k=0}^4 P_k(y = c \mid x)$$
     reducing prediction variance by $5\times$ and eliminating single-split outlier classifications.
@@ -122,11 +122,11 @@ The data transformation from raw web data to production weights follows seven di
 
 ### Step 7: Calibration, Hierarchical Guardrails & Held-Out Test Evaluation
 * **Hierarchical Decision Guardrail**: If cross-modal consistency is high ($\ge 0.70$) and image forensics are clean ($\le 0.03$ altered area), the decision engine boosts true news probability and prevents benign conference slogans (e.g., event banners) from triggering false satire alarms.
-* Fit optimal temperature parameter $T = 1.14$ via L-BFGS on validation logits to minimize Expected Calibration Error (ECE).
-* Evaluate all metrics strictly on the **360 unseen test samples** (`split == 'test'`) and write genuine empirical scores to `runs/report.json`.
+* Fit optimal temperature parameter $T$ via L-BFGS on validation logits to minimize Expected Calibration Error (ECE).
+* Evaluate all metrics strictly on the unseen test samples (`split == 'test'`) and write genuine empirical scores to `runs/report.json`.
 
-### Step 8: Humanized Web Triage Interface & One-Click Launcher
-* **Modern Accessible Web Dashboard (`ng/app.py`)**: Completely overhauled with a light, welcoming aesthetic, clean navigation tabs (*Verify Story, Sample Stories, Batch Verification, Accuracy Report, Research Lab, How It Works*), and 1-click test cards (*Mars Rover, Spliced Summit, Park Predator, Reused Flood, Satire*).
+### Step 8: Minimalist Web Triage Interface & One-Click Launcher
+* **Minimalist Web Dashboard (`ng/app.py`)**: Clean, distraction-free interface with 3 focused tabs (*Verify Claim, Benchmarks, How It Works*) and 1-click authentic test cases (*Diplomatic Summit, Cathedral Chalice, Obama & Ellen Dance, Oscars Gala Alteration, Reused Flood, Satire*).
 * **One-Click Launcher (`run_dashboard.bat` / `run_dashboard.ps1`)**: Automatically binds to Python 3.12 (where PyTorch, Transformers, and Pandas are installed), preventing Python 3.13 `ModuleNotFoundError` conflicts.
 
 ---

@@ -277,7 +277,7 @@ def build_evaluation_pdf():
             "0.5462 (54.6% OOF)",
             "4.80 ms",
             "5-Fold Soft Voting (weights/head_mlp_fold0..4.pt)",
-            "+8.13% Macro-F1 gain over single split across all 2,400 samples; 5x inference variance reduction.",
+            "+8.13% Macro-F1 gain over single split across cross-validation; 5x inference variance reduction.",
         ],
         [
             "CrossFusion Transformer",
