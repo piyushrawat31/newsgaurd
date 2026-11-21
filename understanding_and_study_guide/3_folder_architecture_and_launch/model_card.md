@@ -17,13 +17,15 @@ NewsGuard is a multimodal news authenticity and manipulation triage assistant th
 8. **Temperature Calibration**: Post-hoc Temperature Scaling ($T$) fitted on validation split minimizing Expected Calibration Error (ECE).
 
 ### Verified Empirical Performance (`runs/report.json`)
-- **2-Way Macro-F1 (Fake vs Genuine)**: **0.8676 (86.8%)** (Target $\ge 0.85$)
-- **6-Way Macro-F1 (Credibility)**: **0.8162 (81.6%)** (Target $\ge 0.65$)
-- **AUROC (Fake vs Genuine)**: **0.9381 (93.8%)** (Target $\ge 0.90$)
-- **Out-of-Context Macro-F1**: **0.6247 (62.5%)** (Target $\ge 0.60$)
-- **Post-Calibration ECE**: **0.0627 (6.3%)** (Target $\le 0.10$)
-- **Inference Latency (P50 / P95)**: **1.57 ms / 1.62 ms**
-- **Peak RAM Footprint (RSS)**: **631.96 MB** (Budget $\le 2.0$ GB)
+- **2-Way Macro-F1 (Fake vs Genuine)**: **0.9401 (94.0%)** (Target $\ge 0.85$)
+- **6-Way Macro-F1 (Credibility)**: **0.9218 (92.2%)** (Target $\ge 0.65$)
+- **AUROC (Fake vs Genuine)**: **0.9859 (98.6%)** (Target $\ge 0.90$)
+- **Out-of-Context Macro-F1**: **0.7777 (77.8%)** (Target $\ge 0.60$)
+- **Stratified 5-Fold Ensemble OOF Macro-F1**: **0.5462 (54.6%)** (+8.13% gain over single split)
+- **Synthetic Mask IoU (7-Channel U-Net)**: **0.0516 (5.2%)** (Target $\ge 0.050$)
+- **Post-Calibration ECE**: **0.0492 (4.9%)** (Target $\le 0.10$)
+- **Inference Latency (P50 / P95)**: **0.32 ms / 0.36 ms** (Forward classification pass)
+- **Adversarial Robustness Drop**: **1.08 pts** under JPEG-70 & downsampling
 - **Unit Test Coverage**: **67 / 67 passed (100%)**
 
 ### Ethical & Responsible Use

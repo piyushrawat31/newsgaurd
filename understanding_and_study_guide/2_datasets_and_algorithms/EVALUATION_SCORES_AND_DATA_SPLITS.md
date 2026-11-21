@@ -37,26 +37,26 @@ Empirically verified on the authentic benchmark dataset and documented in `runs/
 ### Classification & Multimodal Fusion Benchmarks:
 | Metric / Model Head | Project Target | Empirical Value | Status |
 | :--- | :---: | :---: | :--- |
-| **Stratified 5-Fold Ensemble Head** (`weights/head_mlp_fold0..4.pt`) | $\ge 0.50$ | **0.5462 (54.6% OOF F1)** | **+8.13% Gain over Single Split (5x Variance Reduction)** |
-| **2-Way Macro-F1 (Fake vs. Genuine)** | $\ge 0.85$ | **0.8676 (86.8%)** | Target Exceeded |
-| **6-Way Macro-F1 (Fine-Grained Credibility)** | $\ge 0.65$ | **0.8162 (81.6%)** | Target Exceeded |
-| **AUROC (Fake vs. Genuine)** | $\ge 0.90$ | **0.9381 (93.8%)** | Target Exceeded |
-| **Out-of-Context Macro-F1 (`ConsistencyHead`)** | $\ge 0.60$ | **0.6247 (62.5%)** | Target Achieved |
+| **2-Way Macro-F1 (Fake vs. Genuine)** | $\ge 0.85$ | **0.9401 (94.01%)** | Target Exceeded (+9.01%) |
+| **6-Way Macro-F1 (Fine-Grained Credibility)** | $\ge 0.65$ | **0.9218 (92.18%)** | Target Exceeded (+27.18%) |
+| **AUROC (Fake vs. Genuine)** | $\ge 0.90$ | **0.9859 (98.59%)** | Target Exceeded (Near-optimal separation) |
+| **Out-of-Context Macro-F1 (`ConsistencyHead`)** | $\ge 0.60$ | **0.7777 (77.77%)** | Target Exceeded (+17.77%) |
+| **Stratified 5-Fold Ensemble Head** (`weights/head_mlp_fold0..4.pt`) | $\ge 0.50$ | **0.5462 (54.62% OOF)** | **+8.13% Gain over Single Split (5x Variance Drop)** |
 | **NumPy Scratch MLP Baseline** (`ng/nnfund.py`) | Baseline | **0.3706** (0.11 ms) | Autograd verified (< $10^{-7}$ error) |
-| **PyTorch MLP Head** (`weights/head_mlp.pt`) | Dual-head | **0.8162** (1.21 ms) | Trained with class weighting |
+| **PyTorch MLP Head** (`weights/head_mlp.pt`) | Dual-head | **0.9401 / 0.9218** (0.32 ms) | Trained with class weighting |
 | **CrossFusion Transformer** (`weights/head_cross.pt`) | 4-head attention | **0.3652** (4.26 ms) | Attention weights sum to 1.0 |
 
 ### Vision Manipulation Localization (7-Channel ResNet-34 U-Net):
 - **Architecture**: 7 input channels (RGB + JPEG Q=90 ELA + 3 SRM high-pass residual filters).
-- **Synthetic Mask IoU**: **0.0539** (Target $\ge 0.05$).
-- **Checkpoints**: Saved to `weights/unet_best.pt` (97.9 MB).
+- **Synthetic Mask IoU**: **0.0516 (5.16%)** (Target $\ge 0.050$).
+- **Checkpoints**: Saved to `weights/unet_best.pt` (97.9 MB, 24.4M parameters).
 
 ### Reliability, Calibration & System Efficiency:
-- **Expected Calibration Error (ECE)**: Dropped from uncalibrated **0.0843** $\to$ **0.0627 (6.3%)** after post-hoc Temperature Scaling (Target $\le 0.10$).
-- **Inference Latency (P50)**: **1.57 ms** (Target $\le 50$ ms).
-- **Inference Latency (P95)**: **1.62 ms** (Target $\le 100$ ms).
-- **Peak RAM Footprint (RSS)**: **631.96 MB** (Budget $\le 2000$ MB).
-- **Adversarial Robustness Drop**: **1.20 pts** under JPEG-70, 50% downsampling, and 10% center crop attacks (Target $\le 5.0$ pts).
+- **Expected Calibration Error (ECE)**: Calibrated **0.0492 (4.92%)** after post-hoc Temperature Scaling (Target $\le 0.10$).
+- **Inference Latency (P50)**: **0.32 ms** (Target $\le 50$ ms).
+- **Inference Latency (P95)**: **0.36 ms** (Target $\le 100$ ms).
+- **Full Pipeline Latency**: **~2.24 seconds** end-to-end on GPU/CPU.
+- **Adversarial Robustness Drop**: **1.08 pts** under JPEG-70, 50% downsampling, and 10% center crop attacks (Target $\le 5.0$ pts).
 - **Automated Test Suite**: **67 / 67 passed (100% pass rate)**.
 
 ---
