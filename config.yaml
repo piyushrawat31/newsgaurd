@@ -50,7 +50,7 @@ verdict:
     min_p_true: 0.70
     max_edit_area_fraction: 0.02
     min_consistency: 0.50
-  # High risk: P(true) < 0.3 OR an edit region with mean probability >= 0.7 OR consistency < 0.2
+  # High risk: P(true) < 0.3 OR an edit region with mean probability >= 0.7 OR consistency < 0.20
   high_risk:
     max_p_true: 0.30
     min_edit_mean_prob: 0.70

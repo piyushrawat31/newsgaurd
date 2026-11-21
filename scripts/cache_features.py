@@ -157,7 +157,8 @@ def main() -> None:
     args = parser.parse_args()
 
     cfg = load_config(args.config)
-    contract_csv = cfg["paths"]["demo_csv"] if args.demo else Path("data/processed/contract.csv")
+    proc_csv = Path("data/processed/contract.csv")
+    contract_csv = proc_csv if (proc_csv.exists() and not args.demo) else Path(cfg["paths"]["demo_csv"])
 
     cache_all_features(
         contract_csv=contract_csv,

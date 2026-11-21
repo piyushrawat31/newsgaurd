@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Genuine Case 1",
+    "headline": "NASA rover discovers geological formations in Martian crater",
+    "image": "example_1_genuine.png",
+    "type": "genuine"
+  },
+  {
+    "id": 2,
+    "name": "Genuine Case 2",
+    "headline": "Archaeological team unearths preserved Bronze Age artifacts in valley",
+    "image": "example_2_genuine.png",
+    "type": "genuine"
+  },
+  {
+    "id": 3,
+    "name": "Synthetic Splice",
+    "headline": "Celebrity secretly spotted at emergency government summit",
+    "image": "example_3_splice.jpg",
+    "type": "splice"
+  },
+  {
+    "id": 4,
+    "name": "CASIA Style Forgery",
+    "headline": "Rare predator sighted inside urban city park according to viral photo",
+    "image": "example_4_casia_forgery.jpg",
+    "type": "manipulated"
+  },
+  {
+    "id": 5,
+    "name": "Swapped Out-of-Context",
+    "headline": "Catastrophic flash floods destroy downtown streets yesterday afternoon",
+    "image": "example_5_swapped.png",
+    "type": "swapped"
+  },
+  {
+    "id": 6,
+    "name": "Satire Post",
+    "headline": "City council passes ordinance replacing municipal currency with compliments",
+    "image": "example_6_satire.png",
+    "type": "satire"
+  }
+]

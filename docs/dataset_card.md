@@ -1,29 +1,31 @@
 # Dataset Card: NewsGuard Multimodal Datasets
 
 ## Overview
-This document tracks datasets utilized in the NewsGuard prototype, class distributions, deduplication metrics, and documented biases.
+This document tracks datasets utilized in the NewsGuard prototype, class distributions, deduplication metrics, and documented biases. All training and evaluation are conducted strictly on authentic real-world news photos and headlines.
 
 ## Sources & Licensing
 - **Fakeddit**: Scraped from Reddit communities with 2-way, 3-way, and 6-way credibility labels.
   - *License*: Strictly non-commercial research use only.
-  - *Download Date*: {{DOWNLOAD_DATE | 2026-10-17}}
-  - *Location*: `data/raw/fakeddit/`
+  - *Location*: `data/raw/fakeddit/` (TSVs) and `data/demo/images/` (240 authentic photos `fakeddit_*.jpg`).
 - **CASIA v2**: Tampered digital image set containing authentic and manipulated images (splicing and copy-move).
   - *License*: Academic research use only.
   - *Role*: **Test-only evaluation set**. Never used during training or threshold tuning.
-- **Offline Synthetic Demo Set**:
+- **Offline Operational Dataset**:
   - *Location*: `data/demo/`
-  - *Samples*: 120 posts, 10 exact planted duplicate images.
+  - *Images*: 240 authentic news images (`fakeddit_0.jpg` to `fakeddit_239.jpg`) downloaded directly from source URLs, balanced across all 6 classes (40 per class).
+  - *Out-of-Context Benchmark*: `data/demo/swapped_pairs.csv` with 168 matched vs. swapped headline-image pairs.
+  - *Synthetic Shapes Policy*: All procedural synthetic shapes (`rich_img_*.png`, `demo_img_*.png`) have been completely removed.
 
-## Class Counts per Split (Fakeddit 6-Way)
+## Class Counts per Split (Fakeddit 6-Way Balanced Partition)
 | Split | True (0) | Satire (1) | Misleading (2) | Manipulated (3) | False Conn (4) | Imposter (5) | Total |
 |---|---|---|---|---|---|---|---|
-| Train (70%) | {{TRAIN_0 | 14}} | {{TRAIN_1 | 14}} | {{TRAIN_2 | 14}} | {{TRAIN_3 | 14}} | {{TRAIN_4 | 14}} | {{TRAIN_5 | 14}} | {{TRAIN_TOTAL | 84}} |
-| Val (15%) | {{VAL_0 | 3}} | {{VAL_1 | 3}} | {{VAL_2 | 3}} | {{VAL_3 | 3}} | {{VAL_4 | 3}} | {{VAL_5 | 3}} | {{VAL_TOTAL | 18}} |
-| Test (15%) | {{TEST_0 | 3}} | {{TEST_1 | 3}} | {{TEST_2 | 3}} | {{TEST_3 | 3}} | {{TEST_4 | 3}} | {{TEST_5 | 3}} | {{TEST_TOTAL | 18}} |
+| Train (70%) | 28 | 28 | 28 | 28 | 28 | 28 | **168** |
+| Val (15%) | 6 | 6 | 6 | 6 | 6 | 6 | **36** |
+| Test (15%) | 6 | 6 | 6 | 6 | 6 | 6 | **36** |
+| **Total** | **40** | **40** | **40** | **40** | **40** | **40** | **240** |
 
 ## Deduplication & Leakage Safeguards
-- **Perceptual Hash Clustering**: Computed via `imagehash.phash` using inverted prefix bucketing over 8 sub-blocks to achieve sub-quadratic comparison over large image collections.
+- **Perceptual Hash Clustering**: Computed via `imagehash.phash` using inverted prefix bucketing over 8 sub-blocks to achieve sub-quadratic comparison over image collections.
 - **Clustering Rule**: Images with Hamming distance $\le 6$ are grouped into connected components.
 - **Grouped Split**: Partitions data so that all members of an image cluster reside entirely within a single split (`train`, `val`, or `test`). No cluster ID spans multiple splits.
 - **Title Normalization**: Exact duplicate normalized titles are removed prior to splitting.

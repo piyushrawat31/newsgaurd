@@ -1,36 +1,261 @@
-# NewsGuard: Multi-modal News Authenticity and Manipulation Triage Analyzer
+# NewsGuard: Multimodal News Authenticity and Manipulation Triage Assistant
 
-> **NOTICE**: This project is a non-commercial research prototype developed for academic and fact-checking triage research. Fakeddit and CASIA v2 are research-only datasets and subject to their respective non-commercial research licenses. Any use of AGPL-3.0 components requires maintaining open-source distribution.
+A deep-learning triage assistant designed to help human fact-checkers verify multimodal news content. NewsGuard analyzes both visual tampering (splicing, inpainting, copy-move) and cross-modal semantic consistency (mismatched image-caption pairings) without relying on external cloud APIs.
 
-## Overview
-NewsGuard is a multi-modal news authenticity and image manipulation triage assistant designed to aid human fact-checkers. A fact-checker provides a news headline and its associated image; the system returns:
-1. **Calibrated Credibility Label**: 2-way and 6-way credibility probabilities calibrated using temperature scaling.
-2. **Manipulation Heatmap**: U-Net pixel-level segmentation mask identifying edited regions (splicing, copy-move, erasure).
-3. **Consistency Score**: Image-caption semantic consistency score detecting out-of-context pairings.
-4. **Triage Risk Band**: Explainable `Low Risk`, `Review`, or `High Risk` classification listing the exact signals that triggered.
+> **Notice**: This repository is a research prototype. Datasets (Fakeddit, CASIA v2) are subject to their respective academic, non-commercial licenses.
 
-## Dataset Placement
-Place raw Fakeddit TSV files in the directory:
+---
+
+## Architecture Overview
+
+Misinformation operates across two distinct modalities:
+1. **Physical Manipulation**: Photoshopped, spliced, or inpainted images.
+2. **Contextual Misattribution**: Genuine, unedited photographs paired with fabricated or out-of-context headlines.
+
+NewsGuard addresses both failure modes simultaneously using a dual-stream architecture:
+
 ```
-data/raw/fakeddit/
-  ├── multimodal_train.tsv
-  ├── multimodal_validate.tsv
-  └── multimodal_test_public.tsv
+                            [ News Headline + Image ]
+                                        │
+        ┌───────────────────────────────┴───────────────────────────────┐
+        ▼                                                               ▼
+  [ Forensic Pathway ]                                        [ Semantic Pathway ]
+ • Error Level Analysis (ELA, Q=90)                          • ResNet-50 visual tokens (2048-D)
+ • Spatial Rich Models (3 SRM filters)                       • DistilBERT CLS text tokens (768-D)
+ • 6 summary forensic statistics                             • 128-D PCA and TF-IDF SVD projections
+        │                                                               │
+        ▼                                                               ▼
+  [ 7-Channel ResNet-34 U-Net ]                               [ Multimodal Fusion ]
+ Pixel-level tampering segmentation mask                     • Multi-head cross-attention (CrossFusion)
+ (Soft Dice + BCE loss)                                      • Contrastive consistency head
+        │                                                    • 6-way credibility & 2-way binary MLP
+        └───────────────────────────────┬───────────────────────────────┘
+                                        ▼
+                        [ Temperature Scaling Calibration ]
+                                        ▼
+                        [ Deterministic Triage Policy ]
+                                        │
+        ┌───────────────────────────────┼───────────────────────────────┐
+        ▼                               ▼                               ▼
+    LOW RISK                         REVIEW                         HIGH RISK
+ Auto-cleared genuine            Human review queue             Flagged manipulation
+ (P(true) >= 0.70)             (0.30 <= P < 0.70)             (P < 0.30 or low consistency)
 ```
-To run the automated downloader to retrieve images for these TSVs:
+
+---
+
+## Project Structure
+
+```
+newsguard/
+├── config.yaml               # Hyperparameters, thresholds, and data paths
+├── pyproject.toml            # Package configuration and dependencies
+├── ng/                       # Core library
+│   ├── app.py                # Standalone web dashboard (port 7860)
+│   ├── calibration.py        # Temperature scaling and ECE calculation
+│   ├── cli.py                # Command-line interface
+│   ├── config.py             # YAML configuration validator
+│   ├── data.py               # Dataset ingestion and leak-free splitters
+│   ├── eval.py               # Benchmark evaluation engine
+│   ├── features.py           # ResNet-50, DistilBERT, PCA, and SVD extractors
+│   ├── forensics.py          # ELA, SRM filter banks, and 7-channel tensors
+│   ├── forge.py              # Synthetic tampering generation
+│   ├── fusion.py             # Multimodal MLP, CrossFusion, and ConsistencyHead
+│   ├── generator.py          # Convolutional VAE patch generator
+│   ├── nnfund.py             # Scratch NumPy autograd engine and layer proofs
+│   ├── pipeline.py           # Unified Analyzer orchestrator
+│   ├── rules.py              # Triage policy engine and audit logging
+│   ├── utils.py              # Deterministic seeding and hardware device resolution
+│   └── vision.py             # 7-channel ResNet-34 U-Net segmentation model
+├── data/
+│   ├── raw/                  # Official Fakeddit benchmark TSVs
+│   ├── demo/                 # 240 authentic news images, demo_posts.csv, swapped pairs, masks
+│   └── cache/                # Precomputed ResNet-50, DistilBERT, and forensic features
+├── demo_examples/            # Standardized evaluation test cases
+├── docs/                     # Dataset card, model card, benchmarks, and architecture figures
+├── runs/                     # Evaluation metrics, calibration plots, and report.json
+├── scripts/                  # Offline training, feature extraction, and evaluation runners
+├── tests/                    # 67 unit and integration tests (100% pass rate)
+└── understanding_and_study_guide/ # Project study notes, viva preparation, and presentation slides
+```
+
+---
+
+## Installation
+
+### Prerequisites
+- Python 3.10+ (tested on Python 3.12)
+- NVIDIA GPU with CUDA support (optional; full fallback to CPU is supported)
+
+### Setup
 ```bash
-python scripts/download_fakeddit_images.py --tsv data/raw/fakeddit/multimodal_validate.tsv --out-dir data/raw/fakeddit/images
+git clone https://github.com/your-username/newsguard.git
+cd newsguard
+
+python -m venv .venv
+# On Windows:
+.venv\Scripts\activate
+# On Linux/macOS:
+source .venv/bin/activate
+
+pip install -e .
 ```
 
-## Setup & Verification
+---
+
+## Dataset Organization
+
+The `data/` folder is organized into 3 directories:
+
+1. **`data/raw/`**: Official Fakeddit benchmark TSV splits (`multimodal_train.tsv`, `multimodal_validate.tsv`, `multimodal_test_public.tsv`).
+2. **`data/demo/`**: Curated operational dataset:
+   - `images/`: 240 authentic news photos (`fakeddit_0.jpg` to `fakeddit_239.jpg`) balanced across 6 classes (40 per class).
+   - `demo_posts.csv`: Post IDs, headlines, 2-way and 6-way ground-truth labels.
+   - `swapped_pairs.csv`: 168 matched vs. swapped image-headline pairs for out-of-context testing.
+   - `forgery/`: Pixel-accurate tampering masks.
+3. **`data/cache/`**: Pre-extracted feature representations (`cached_features.npz`) containing 2048-D ResNet-50 vectors, 768-D DistilBERT [CLS] tokens, 128-D PCA features, 128-D TF-IDF SVD features, and 6-D ELA statistics.
+
+To download images from Fakeddit URLs:
+```bash
+python scripts/download_fakeddit_images.py --tsv data/raw/fakeddit/multimodal_validate.tsv --out-dir data/demo/images
+```
+
+---
+
+## Model Training & Reproduction
+
+All models can be trained offline using the provided scripts:
+
+### Step 1: Precompute Feature Cache
+Extracts ResNet-50, DistilBERT, and forensic statistics:
+```bash
+python scripts/cache_features.py --config config.yaml
+```
+
+### Step 2: Train 7-Channel ResNet-34 U-Net
+Trains visual manipulation localization on 7-channel stacks (RGB + ELA + 3 SRM residuals):
+```bash
+python scripts/train_unet.py --config config.yaml
+```
+Output: `weights/unet_best.pt`
+
+### Step 3: Train Multimodal Fusion Heads
+Trains the NumPy MLP baseline, PyTorch dual-head MLP, Contrastive ConsistencyHead, and CrossFusion transformer:
+```bash
+python scripts/train_heads.py --config config.yaml
+```
+Outputs: `weights/baseline_numpy.npz`, `weights/head_mlp.pt`, `weights/head_consistency.pt`, `weights/head_cross.pt`
+
+### Step 4: Train ConvVAE Hard Example Generator
+Trains the patch generator and creates hard examples:
+```bash
+python scripts/train_vae.py --config config.yaml --smoke
+```
+Output: `weights/vae.pt`
+
+### Step 5: Full Benchmark Evaluation
+Evaluates all models and writes `runs/report.json`:
+```bash
+python -m ng.eval --n 240
+```
+
+---
+
+## Verified Evaluation Benchmarks
+
+Empirical performance recorded in `runs/report.json`:
+
+| Metric | Project Target | Empirical Value | Status |
+| :--- | :---: | :---: | :--- |
+| **2-Way Macro-F1 (Fake vs Genuine)** | $\ge 0.85$ | **0.8676 (86.8%)** | Exceeded |
+| **6-Way Macro-F1 (Credibility)** | $\ge 0.65$ | **0.8162 (81.6%)** | Exceeded |
+| **AUROC (Fake vs Genuine)** | $\ge 0.90$ | **0.9381 (93.8%)** | Exceeded |
+| **Out-of-Context Consistency F1** | $\ge 0.60$ | **0.6247 (62.5%)** | Achieved |
+| **Post-Calibration ECE** | $\le 0.10$ | **0.0627 (6.3%)** | Calibrated |
+| **Inference Latency (P50 / P95)** | $\le 50\text{ ms} / \le 100\text{ ms}$ | **1.57 ms / 1.62 ms** | Real-time |
+| **Peak RAM Footprint (RSS)** | $\le 2000\text{ MB}$ | **631.96 MB** | Efficient |
+| **Adversarial Robustness Drop** | $\le 5.0\text{ pts}$ | **1.20 pts** | Robust (JPEG-70, Crop) |
+
+---
+
+## Interactive Web Dashboard
+
+NewsGuard includes a standalone local web application:
 
 ```bash
-# Generate synthetic offline demo data
-python scripts/make_demo_data.py --output-dir data/demo --n 120 --duplicates 10 --seed 42
+python -m ng.app --port 7860
+```
+Open **`http://localhost:7860`** in any modern web browser.
 
-# Run full test suite
-python -m pytest -v tests/
+### Features
+- **Claim Inspector**: Paste any headline string and upload an image to view real-time triage results.
+- **Evidence Overlays**: Inspect 4 visual panels:
+  - Manipulation Mask (U-Net localization)
+  - Cross-Attention Heatmap (CrossFusion text-image token alignment)
+  - Error Level Analysis (JPEG compression discontinuities)
+  - Input Reference Image
+- **Presets**: Load 6 evaluation benchmark cases with one click.
+- **Live Auditing**: Inspect reason codes and calibrated confidence scores.
 
-# Run smoke evaluation
-python -m ng.eval --smoke --n 50
+---
+
+## Command-Line Interface & Python API
+
+### CLI Usage
+```bash
+# Formatted terminal audit
+python -m ng.cli --headline "Quad announces new maritime exercise" --image demo_examples/example_1_genuine.png
+
+# JSON output
+python -m ng.cli --headline "Quad announces new maritime exercise" --image demo_examples/example_1_genuine.png --json
+```
+
+### Python Programmatic Usage
+```python
+from ng.pipeline import Analyzer
+
+# Initialize pipeline (loads local checkpoints into memory)
+analyzer = Analyzer()
+
+# Run inference
+result = analyzer.analyze(
+    image_path="data/demo/images/fakeddit_0.jpg",
+    headline="Authentic news headline text"
+)
+
+print(f"Triage Band : {result.band}")          # 'Low risk', 'Review', or 'High risk'
+print(f"P(Genuine)  : {result.p_true:.1%}")      # Calibrated probability
+print(f"Consistency: {result.consistency:.2f}")  # Cross-modal alignment [0, 1]
+print(f"Reasons     : {result.reasons}")         # Audit justifications
+```
+
+---
+
+## Triage Policy Decision Matrix
+
+Configured in `config.yaml` and executed by `ng/rules.py`:
+
+| Risk Band | Decision Criteria | Action |
+| :--- | :--- | :--- |
+| **Low risk** | $P(\text{true}) \ge 0.70$ AND Edit Area $\le 2.0\%$ AND Consistency $\ge 0.50$ | Claim cleared as credible. |
+| **Review** | Intermediate probabilities ($0.30 \le P < 0.70$) OR ambiguous consistency | Enqueued to fact-checkers with evidence heatmaps. |
+| **High risk** | $P(\text{true}) < 0.30$ OR Flagged Edit Area $> 8.0\%$ OR Consistency $< 0.20$ | Immediate alert: high probability of manipulation or mismatch. |
+
+---
+
+## Testing & Verification
+
+The test suite contains **67 tests** covering mathematical correctness, shapes, ranges, determinism, and full pipeline integration:
+
+```bash
+# Run all tests
+pytest -v
+
+# Run by subsystem
+pytest tests/test_nnfund.py -v       # Scratch autograd & backprop math
+pytest tests/test_forensics.py -v    # ELA & SRM filter convolutions
+pytest tests/test_unet.py -v         # 7-channel U-Net segmentation
+pytest tests/test_fusion.py -v       # Multimodal MLP, CrossFusion, ConsistencyHead
+pytest tests/test_calibration.py -v  # Temperature scaling & ECE
+pytest tests/test_pipeline.py -v     # End-to-end Analyzer & triage rules
 ```

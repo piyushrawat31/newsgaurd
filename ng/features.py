@@ -164,8 +164,12 @@ def text_features_distilbert(
     try:
         if offline:
             raise RuntimeError("NG_OFFLINE enabled; using offline config")
-        tokenizer = AutoTokenizer.from_pretrained("distilbert-base-uncased")
-        model = DistilBertModel.from_pretrained("distilbert-base-uncased").to(dev)
+        try:
+            tokenizer = AutoTokenizer.from_pretrained("distilbert-base-uncased", local_files_only=True)
+            model = DistilBertModel.from_pretrained("distilbert-base-uncased", local_files_only=True).to(dev)
+        except Exception:
+            tokenizer = AutoTokenizer.from_pretrained("distilbert-base-uncased")
+            model = DistilBertModel.from_pretrained("distilbert-base-uncased").to(dev)
     except Exception:
         # Offline fallback: construct randomized lightweight DistilBERT architecture
         cfg = DistilBertConfig(

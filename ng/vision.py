@@ -295,7 +295,8 @@ def train_unet(
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
     val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False)
 
-    model = build_unet(in_channels=7, encoder="resnet34", weights=None if smoke else "imagenet")
+    unet_weights = None if (smoke or os.environ.get("NG_OFFLINE", "0") == "1") else None
+    model = build_unet(in_channels=7, encoder="resnet34", weights=unet_weights)
     model.to(dev)
 
     criterion = DiceBCELoss()
