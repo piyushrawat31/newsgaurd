@@ -82,7 +82,7 @@ def acquire_real_fakeddit_dataset(
     out_img_dir: str = "data/demo/images",
     out_contract_csv: str = "data/demo/demo_posts.csv",
     out_swapped_csv: str = "data/demo/swapped_pairs.csv",
-    n_per_class: int = 40,
+    n_per_class: int = 2000,
     seed: int = 42,
 ) -> pd.DataFrame:
     """Download authentic images and build clean data contract."""
@@ -91,7 +91,7 @@ def acquire_real_fakeddit_dataset(
     img_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"Reading Fakeddit candidate rows from {tsv_path}...")
-    df_raw = pd.read_csv(tsv_path, sep="\t", nrows=60000, low_memory=False)
+    df_raw = pd.read_csv(tsv_path, sep="\t", low_memory=False)
     df_raw = df_raw[df_raw["hasImage"] == 1]
     df_raw = df_raw[df_raw["image_url"].notna() & df_raw["image_url"].str.startswith("http")]
 
@@ -110,68 +110,70 @@ def acquire_real_fakeddit_dataset(
     df_pool = drop_duplicate_titles(df_pool)
 
     downloaded_records = []
-    print(f"\nStarting multi-threaded authentic image download ({n_per_class} per class across 6 classes)...")
+    print(f"\nStarting authentic image acquisition ({n_per_class} per class across 6 classes = {n_per_class * 6} total)...")
 
     for cls in range(6):
         cls_df = df_pool[df_pool["label6"] == cls].reset_index(drop=True)
-        print(f"\n[Class {cls}] Scanning {len(cls_df)} candidates to download {n_per_class} authentic images...")
-        count = 0
+        print(f"\n[Class {cls}] Scanning {len(cls_df)} candidates to acquire {n_per_class} authentic images...")
         
-        # Check existing images first
+        # 1. Check existing images on disk first
+        downloaded_records_for_class = []
         candidates_to_fetch = []
         for _, row in cls_df.iterrows():
-            if count >= n_per_class:
-                break
             post_id = str(row["id"])
             img_path = img_dir / f"fakeddit_{post_id}.jpg"
             if img_path.exists() and img_path.stat().st_size > 1024:
-                downloaded_records.append({
-                    "id": post_id,
-                    "title": row["title"],
-                    "image_path": str(img_path),
-                    "label6": int(row["label6"]),
-                    "label2": int(row["label2"]),
-                    "source": row["source"],
-                    "body": "",
-                })
-                count += 1
+                if len(downloaded_records_for_class) < n_per_class:
+                    downloaded_records_for_class.append({
+                        "id": post_id,
+                        "title": row["title"],
+                        "image_path": str(img_path),
+                        "label6": int(row["label6"]),
+                        "label2": int(row["label2"]),
+                        "source": row["source"],
+                        "body": "",
+                    })
             else:
                 candidates_to_fetch.append((row["image_url"], img_path, row))
 
-        # Parallel download for remaining needed images
-        needed = n_per_class - count
+        print(f"  Class {cls}: {len(downloaded_records_for_class)} already verified on disk.")
+
+        # 2. Parallel download for remaining needed images
+        needed = n_per_class - len(downloaded_records_for_class)
         if needed > 0:
-            batch_candidates = candidates_to_fetch[:needed * 3]
-            print(f"  Fetching up to {len(batch_candidates)} candidates in parallel (targeting {needed}) using 32 threads...")
-            with ThreadPoolExecutor(max_workers=32) as executor:
-                futures = {}
-                for url, path, row in batch_candidates:
-                    futures[executor.submit(download_single_image, url, path)] = (path, row)
+            print(f"  Class {cls}: Downloading {needed} more images from {len(candidates_to_fetch)} available candidate URLs using 48 workers...")
+            chunk_size = 400
+            candidate_idx = 0
+            with ThreadPoolExecutor(max_workers=48) as executor:
+                while len(downloaded_records_for_class) < n_per_class and candidate_idx < len(candidates_to_fetch):
+                    chunk = candidates_to_fetch[candidate_idx : candidate_idx + chunk_size]
+                    candidate_idx += chunk_size
+                    futures = {
+                        executor.submit(download_single_image, url, path, 4): (path, row)
+                        for url, path, row in chunk
+                    }
+                    for fut in as_completed(futures):
+                        path, row = futures[fut]
+                        try:
+                            if fut.result():
+                                post_id = str(row["id"])
+                                downloaded_records_for_class.append({
+                                    "id": post_id,
+                                    "title": row["title"],
+                                    "image_path": str(path),
+                                    "label6": int(row["label6"]),
+                                    "label2": int(row["label2"]),
+                                    "source": row["source"],
+                                    "body": "",
+                                })
+                                if len(downloaded_records_for_class) >= n_per_class:
+                                    break
+                        except Exception:
+                            pass
+                    print(f"  Class {cls} progress: {len(downloaded_records_for_class)}/{n_per_class} acquired.")
 
-                for fut in as_completed(futures):
-                    path, row = futures[fut]
-                    try:
-                        success = fut.result()
-                        if success:
-                            post_id = str(row["id"])
-                            downloaded_records.append({
-                                "id": post_id,
-                                "title": row["title"],
-                                "image_path": str(path),
-                                "label6": int(row["label6"]),
-                                "label2": int(row["label2"]),
-                                "source": row["source"],
-                                "body": "",
-                            })
-                            count += 1
-                            if count % 50 == 0 or count == n_per_class:
-                                print(f"  Class {cls}: {count}/{n_per_class} acquired.")
-                            if count >= n_per_class:
-                                break
-                    except Exception:
-                        pass
-
-        print(f"  Class {cls} complete: {count}/{n_per_class} samples acquired.")
+        downloaded_records.extend(downloaded_records_for_class[:n_per_class])
+        print(f"  Class {cls} complete: {len(downloaded_records_for_class[:n_per_class])}/{n_per_class} final samples.")
 
     df_real = pd.DataFrame(downloaded_records)
     print(f"\nTotal real samples successfully acquired: {len(df_real)}")
@@ -253,7 +255,7 @@ def acquire_real_fakeddit_dataset(
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Download authentic Fakeddit images and build contract")
-    parser.add_argument("--n-per-class", type=int, default=40, help="Number of samples to acquire per class (6 classes)")
+    parser.add_argument("--n-per-class", type=int, default=2000, help="Number of samples to acquire per class (6 classes)")
     parser.add_argument("--tsv", type=str, default="data/raw/fakeddit/multimodal_train.tsv", help="Source TSV file")
     args = parser.parse_args()
 

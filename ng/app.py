@@ -1145,8 +1145,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const PRESET_META = {
       1: { badge: "Real News", tagClass: "real", icon: "🟢", desc: "Authentic diplomatic summit conference photo with clean pixels" },
       2: { badge: "Real News", tagClass: "real", icon: "🟢", desc: "Authentic historical discovery in cathedral" },
-      3: { badge: "Altered Photo", tagClass: "altered", icon: "🔴", desc: "Spliced marine discovery photo with digital tampering" },
-      4: { badge: "Photo Forgery", tagClass: "altered", icon: "🔴", desc: "Digital copy-move forgery from CASIA benchmark" },
+      3: { badge: "Altered Photo", tagClass: "altered", icon: "🔴", desc: "Digitally manipulated celebrity photograph with spliced elements" },
+      4: { badge: "Photo Forgery", tagClass: "altered", icon: "🔴", desc: "Authentic ceremony photograph with digital copy-move alteration" },
       5: { badge: "Out of Context", tagClass: "context", icon: "🟡", desc: "Real flood photo misleadingly attached to new claim" },
       6: { badge: "Satire & Parody", tagClass: "satire", icon: "🎭", desc: "Online satirical humor post" }
     };
