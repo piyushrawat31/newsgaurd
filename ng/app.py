@@ -822,22 +822,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <!-- Clean Navigation Bar -->
   <nav class="nav-tabs">
     <button class="tab-btn active" onclick="switchTab('analyze')">
-      🔍 Verify Story <span style="font-size: 11px; opacity: 0.7;">(Analyze Claim)</span>
+      🔍 Verify Story
     </button>
     <button class="tab-btn" onclick="switchTab('presets')">
-      📰 Sample Stories <span style="font-size: 11px; opacity: 0.7;">(Canonical Demo Examples)</span>
-    </button>
-    <button class="tab-btn" onclick="switchTab('batch')">
-      📋 Batch Verification <span style="font-size: 11px; opacity: 0.7;">(Batch Triage Queue)</span>
+      📰 Demo Cases
     </button>
     <button class="tab-btn" onclick="switchTab('benchmarks')">
-      📊 Accuracy Report <span style="font-size: 11px; opacity: 0.7;">(Benchmarks & Report)</span>
+      📊 Benchmarks
     </button>
     <button class="tab-btn" onclick="switchTab('learn')">
-      🧪 Research Lab <span style="font-size: 11px; opacity: 0.7;">(Foundation Experiments)</span>
+      🧪 Research Lab
     </button>
     <button class="tab-btn" onclick="switchTab('about')">
-      📖 How It Works <span style="font-size: 11px; opacity: 0.7;">(Methodology & Ethics)</span>
+      ℹ️ How It Works
     </button>
   </nav>
 
@@ -853,7 +850,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div class="card">
             <div class="card-header">
               <div class="card-title">📝 Check a News Story</div>
-              <div class="card-hint">Claim Submission</div>
+              <div class="card-hint">Analyze Claim • Multimodal News Verification</div>
             </div>
 
             <!-- Headline Input -->
