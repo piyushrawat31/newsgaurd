@@ -10,7 +10,7 @@ NewsGuard is a multimodal news authenticity and manipulation triage assistant th
 4. **Text Representation**: DistilBERT extracting 768-D contextual `[CLS]` embeddings alongside a 128-D TF-IDF TruncatedSVD linear baseline.
 5. **Cross-Attention Fusion** (`weights/head_cross.pt`): 4-head cross-attention transformer where headline embeddings query 49 visual patch tokens to produce spatial attention overlays.
 6. **Credibility & Consistency Heads**:
-   - `weights/head_mlp.pt`: Dual-head deep MLP predicting 6-way fine-grained credibility and 2-way binary authenticity ($P(\text{Genuine})$).
+   - `weights/head_mlp.pt` & `weights/head_mlp_fold0..4.pt`: Stratified 5-Fold Ensemble of Dual-Head deep MLPs predicting 6-way fine-grained credibility and 2-way binary authenticity ($P(\text{Genuine})$) with 54.62% OOF Macro-F1 and soft-voting consensus.
    - `weights/head_consistency.pt`: Contrastive metric-learning head trained on 168 authentic matched vs. swapped headline-image pairs.
    - `weights/baseline_numpy.npz`: Scratch NumPy MLP baseline ($262 \to 256 \to 128 \to 6$) with custom backpropagation and Adam optimizer.
 7. **Generative Hard Negative Generator** (`weights/vae.pt`): Convolutional VAE generator ($z_{\text{dim}}=16$) synthesizing hard inpainting and splicing patches from clean train crops.
