@@ -140,6 +140,9 @@ def image_features(
             all_vecs.append(vec.cpu().to(torch.float16).numpy())
             all_patches.append(patches.cpu().to(torch.float16).numpy())
 
+        if (i + len(batch_paths)) % 2000 < batch_size or (i + len(batch_paths)) == len(paths):
+            print(f"  [ResNet-50] Processed {min(i + len(batch_paths), len(paths))}/{len(paths)} images...", flush=True)
+
     vec_out = np.concatenate(all_vecs, axis=0) if all_vecs else np.zeros((0, 2048), dtype=np.float16)
     patches_out = np.concatenate(all_patches, axis=0) if all_patches else np.zeros((0, 49, 2048), dtype=np.float16)
     return vec_out, patches_out
@@ -148,16 +151,21 @@ def image_features(
 def text_features_distilbert(
     titles: List[str],
     device: Optional[torch.device] = None,
+    batch_size: int = 64,
 ) -> np.ndarray:
-    """Extract 768-D [CLS] representation using DistilBERT.
+    """Extract 768-D [CLS] representation using DistilBERT with safe mini-batching.
 
     Args:
         titles: List of headline strings.
         device: PyTorch compute device.
+        batch_size: Mini-batch size for forward inference (default 64).
 
     Returns:
         np.ndarray: float32 array of shape (N, 768).
     """
+    if not titles:
+        return np.zeros((0, 768), dtype=np.float32)
+
     dev = device if device is not None else get_device("auto")
     offline = os.environ.get("NG_OFFLINE", "0") == "1"
 
@@ -194,26 +202,34 @@ def text_features_distilbert(
             return ids_t, attn_mask
 
         model.eval()
-        ids_t, attn_mask = offline_tokenize(titles)
-        with torch.no_grad():
-            out = model(input_ids=ids_t.to(dev), attention_mask=attn_mask.to(dev))
-            cls_repr = out.last_hidden_state[:, 0, :]
-            return cls_repr.cpu().to(torch.float32).numpy()
+        all_cls = []
+        for i in range(0, len(titles), batch_size):
+            b_titles = titles[i : i + batch_size]
+            ids_t, attn_mask = offline_tokenize(b_titles)
+            with torch.no_grad():
+                out = model(input_ids=ids_t.to(dev), attention_mask=attn_mask.to(dev))
+                cls_repr = out.last_hidden_state[:, 0, :]
+                all_cls.append(cls_repr.cpu().to(torch.float32).numpy())
+        return np.concatenate(all_cls, axis=0) if all_cls else np.zeros((0, 768), dtype=np.float32)
 
     model.eval()
-    inputs = tokenizer(
-        titles,
-        max_length=48,
-        padding=True,
-        truncation=True,
-        return_tensors="pt",
-    ).to(dev)
+    all_cls = []
+    for i in range(0, len(titles), batch_size):
+        b_titles = titles[i : i + batch_size]
+        inputs = tokenizer(
+            b_titles,
+            max_length=48,
+            padding=True,
+            truncation=True,
+            return_tensors="pt",
+        ).to(dev)
 
-    with torch.no_grad():
-        out = model(**inputs)
-        cls_repr = out.last_hidden_state[:, 0, :]
+        with torch.no_grad():
+            out = model(**inputs)
+            cls_repr = out.last_hidden_state[:, 0, :]
+            all_cls.append(cls_repr.cpu().to(torch.float32).numpy())
 
-    return cls_repr.cpu().to(torch.float32).numpy()
+    return np.concatenate(all_cls, axis=0) if all_cls else np.zeros((0, 768), dtype=np.float32)
 
 
 def tfidf_svd_fit(

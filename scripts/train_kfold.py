@@ -82,7 +82,7 @@ def run_kfold_training(
     best_single_fold_ckpt = None
 
     for fold, (train_idx, val_idx) in enumerate(skf.split(X, label6)):
-        print(f"\n--- Training Fold {fold + 1}/{n_splits} (Train: {len(train_idx)}, Val: {len(val_idx)}) ---")
+        print(f"\n--- Training Fold {fold + 1}/{n_splits} (Train: {len(train_idx)}, Val: {len(val_idx)}) ---", flush=True)
         
         # Prepare tensors
         x_tr, y6_tr, y2_tr = torch.from_numpy(X[train_idx]), torch.from_numpy(label6[train_idx]), torch.from_numpy(label2[train_idx])
@@ -136,12 +136,12 @@ def run_kfold_training(
                     oof_logits2[val_idx] = val_out2.cpu().numpy()
 
         fold_f1_scores.append(best_val_f1)
-        print(f"Fold {fold + 1} Best Macro-F1: {best_val_f1 * 100:.2f}%")
+        print(f"Fold {fold + 1} Best Macro-F1: {best_val_f1 * 100:.2f}%", flush=True)
 
         # Save fold checkpoint
         fold_ckpt_path = weights_dir / f"head_mlp_fold{fold}.pt"
         torch.save(best_fold_state, fold_ckpt_path)
-        print(f"Saved: {fold_ckpt_path}")
+        print(f"Saved: {fold_ckpt_path}", flush=True)
 
         if best_val_f1 > best_single_f1:
             best_single_f1 = best_val_f1
@@ -150,7 +150,7 @@ def run_kfold_training(
     # Save best single fold as canonical head_mlp.pt for backwards compatibility
     if best_single_fold_ckpt is not None:
         torch.save(best_single_fold_ckpt, weights_dir / "head_mlp.pt")
-        print(f"\n--> Updated canonical weights/head_mlp.pt with best fold weights ({best_single_f1 * 100:.2f}%)")
+        print(f"\n--> Updated canonical weights/head_mlp.pt with best fold weights ({best_single_f1 * 100:.2f}%)", flush=True)
 
     # Compute overall Out-Of-Fold (OOF) Metrics
     oof_preds6 = np.argmax(oof_logits6, axis=-1)
