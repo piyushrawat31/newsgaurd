@@ -141,6 +141,7 @@ def run_evaluation(
     smoke: bool = False,
     n_samples: int = 50,
     config_path: str = "config.yaml",
+    out_path: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Execute complete evaluation suite, reporting metrics, latency, and report.json."""
     cfg = load_config(config_path)
@@ -149,7 +150,7 @@ def run_evaluation(
 
     runs_dir = Path(cfg["paths"]["runs_dir"])
     runs_dir.mkdir(parents=True, exist_ok=True)
-    report_file = Path(cfg["paths"]["report_json"])
+    report_file = Path(out_path) if out_path is not None else Path(cfg["paths"]["report_json"])
 
     # Load contract data
     csv_path = cfg["paths"]["demo_csv"] if smoke else Path("data/processed/contract.csv")

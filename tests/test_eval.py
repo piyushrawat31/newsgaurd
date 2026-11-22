@@ -63,11 +63,11 @@ def test_robustness_transforms():
 
 
 def test_report_json_has_all_required_keys(tmp_path: Path):
-    report = run_evaluation(smoke=True, n_samples=16)
-    report_file = Path("runs/report.json")
-    assert report_file.exists()
+    smoke_report_file = tmp_path / "smoke_report.json"
+    report = run_evaluation(smoke=True, n_samples=16, out_path=str(smoke_report_file))
+    assert smoke_report_file.exists()
 
-    with open(report_file, "r", encoding="utf-8") as f:
+    with open(smoke_report_file, "r", encoding="utf-8") as f:
         data = json.load(f)
 
     expected_keys = [
