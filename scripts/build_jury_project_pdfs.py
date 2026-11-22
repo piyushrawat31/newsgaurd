@@ -351,9 +351,9 @@ def make_pdf_1(out_dir: Path, styles):
 
     story.extend(create_ending_card(
         limitations=[
+            "Cross-Modal Semantic Gap: Abstract headlines paired with generic press photos yield conservative similarity (< 0.40); routed to Review band.",
             "Optimized for 4GB VRAM constraint; heavy 12-layer BERT is pruned to lightweight 6-layer DistilBERT.",
             "Visual reasoning handles single static images, not multi-image carousels or video clips.",
-            "Requires headline text in English (multilingual requires mBERT / XLM-R backbone).",
         ],
         bias=[
             "Trained on curated Reddit/Fakeddit benchmark data; carries informal social linguistic conventions.",
@@ -361,8 +361,8 @@ def make_pdf_1(out_dir: Path, styles):
             "Image domain focuses predominantly on news, political events, and public affairs.",
         ],
         future_scope=[
+            "Integrate joint Vision-Language Foundation Models (CLIP ViT-B/16 / BLIP-2) to bridge abstract text-image semantic gaps.",
             "Deploy as lightweight browser extension for real-time social feed verification.",
-            "Incorporate external multilingual Knowledge Graph lookup for live fact verification.",
             "Expand 7-channel forensic U-Net to detect Diffusion-based generative AI artifacts (e.g. Midjourney).",
         ],
         styles=styles,
@@ -1173,7 +1173,7 @@ def make_pdf_9(out_dir: Path, styles):
         ("Q26: What is the tripartite triage decision policy?", "Green (Safe) for high confidence Real news with clean forensics; Red (High Risk) for fake news, heavy tampering (>=8%), or swapped captions; Amber (Review) for human fact-checker triage."),
         ("Q27: How does the user interact with the system?", "Through a local web dashboard (`ng/app.py` on port 7860) where users input a headline and upload an image, or click 1 of 6 pre-loaded authentic jury demo scenarios."),
         ("Q28: How many unit tests are automated in the repository?", "67 unit and integration tests covering autograd, features, forensics, U-Net, VAE, and calibration, achieving a 100% test pass rate via pytest."),
-        ("Q29: What is the primary limitation of your system?", "It is optimized for single static photographs and English text. It does not currently analyze video streams or multi-speaker audio tracks."),
+        ("Q29: What is the primary limitation of your system?", "The Cross-Modal Semantic Gap: abstract or metaphorical headlines ('diplomatic talks stall') paired with generic press photos (podiums, delegates) produce conservative text-image similarity (< 0.40). Rather than falsely labeling them as fake, NewsGuard routes them to the Amber 'Review' queue. Future work will bridge this via joint CLIP foundation models."),
         ("Q30: What is the primary real-world takeaway of this project?", "Demonstrating that multimodal fusion (67.86% F1, 82.74% AUROC) significantly outperforms text-only (58.4% F1) and image-only (52.1% F1) baselines, providing a practical tool to assist human fact-checkers."),
     ]
 
@@ -1280,7 +1280,7 @@ def make_pdf_10(out_dir: Path, styles):
         [
             Paragraph("<b>Slide 8: Governance & Conclusion</b>", styles["table_cell_bold"]),
             Paragraph("Tripartite policy graphic (Safe, Review, High-Risk) + Limitations table.", styles["table_cell"]),
-            Paragraph("Emphasize human-in-the-loop triage philosophy. Conclude with summary of academic achievements and future work.", styles["table_cell"]),
+            Paragraph("Emphasize human-in-the-loop triage philosophy. Explain Cross-Modal Semantic Gap mitigation via the Review band. Conclude with summary of academic achievements and future work.", styles["table_cell"]),
         ],
     ]
     t_slides = Table(slides, colWidths=[100, 150, 254])
