@@ -1,7 +1,11 @@
-"""Generate UPES-style Academic Defense Poster for NewsGuard with ZERO Text Overlaps.
+"""Generate Clean Academic Defense Poster for NewsGuard.
 
-Strict mathematical coordinate validation guarantees zero collisions between any
-text boxes, badges, tables, or cards, and strictly confines all content within card borders.
+Features:
+- Exactly 11 numbered cards inspired by the academic defense poster layout.
+- Dedicated Card 2 on the 12,000-sample dataset and leak-free pHash grouped split.
+- Strict mathematical coordinate validation: all text is completely bounded inside cards.
+- Zero references to institution, personal names, or dates.
+- Clean typographic hierarchy with generous margins and zero overlaps.
 
 Outputs:
 - understanding_and_study_guide/NewsGuard_Project_Defense_Poster.png (300 DPI, A3 Poster)
@@ -18,11 +22,11 @@ def generate_poster():
     # Standard Academic A3 Portrait Poster (12.0 x 16.5 inches at 300 DPI = 3600 x 4950 px)
     fig, ax = plt.subplots(figsize=(12.0, 16.5), dpi=300)
 
-    # Color Palette matching UPES sample poster
+    # Cohesive Academic Color Palette
     BG_PAGE = '#f1f5f9'        # Clean light slate background
     CARD_BG = '#ffffff'        # Pure white card surface
     BORDER_COLOR = '#cbd5e1'   # Soft neutral border
-    PRIMARY_NAVY = '#0f172a'   # Deep navy for main titles
+    PRIMARY_NAVY = '#0f172a'   # Deep navy for titles
     TEXT_MAIN = '#1e293b'      # Slate 800 for body
     TEXT_MUTED = '#64748b'     # Slate 500 for captions
     ACCENT_BLUE = '#0284c7'    # Sky blue
@@ -55,159 +59,158 @@ def generate_poster():
     def draw_number_badge(x, y, num, color='#1e3a8a'):
         circle = patches.Circle((x, y), 0.15, facecolor=color, edgecolor='none')
         ax.add_patch(circle)
-        ax.text(x, y, str(num), ha='center', va='center', fontsize=9.0, fontweight='bold', color='#ffffff')
+        ax.text(x, y, str(num), ha='center', va='center', fontsize=8.8, fontweight='bold', color='#ffffff')
 
     def draw_section_header(num, title, subtitle, x, y):
-        # Badge circle centered at y - 0.26
-        draw_number_badge(x + 0.20, y - 0.26, num)
-        # Title at y - 0.14
-        ax.text(x + 0.42, y - 0.14, title, ha='left', va='top', fontsize=9.8, fontweight='bold', color=PRIMARY_NAVY)
-        # Subtitle at y - 0.40 (guarantees >= 4.3 pt vertical gap from title)
+        draw_number_badge(x + 0.20, y - 0.24, num)
+        ax.text(x + 0.42, y - 0.14, title, ha='left', va='top', fontsize=9.4, fontweight='bold', color=PRIMARY_NAVY)
         if subtitle:
-            ax.text(x + 0.42, y - 0.40, subtitle, ha='left', va='top', fontsize=7.1, style='italic', color=TEXT_MUTED)
+            ax.text(x + 0.42, y - 0.36, subtitle, ha='left', va='top', fontsize=6.8, style='italic', color=TEXT_MUTED)
 
     # ==========================================
     # TOP HEADER & BANNER
     # ==========================================
     # Left Header Info
-    ax.text(0.55, 16.12, "MAJOR PROJECT DEFENSE • MULTIMODAL DEEP LEARNING • PYTHON 3.12 + PYTORCH + GRADIO • CUDA 12.1",
-            ha='left', va='top', fontsize=7.5, fontweight='bold', color='#475569')
+    ax.text(0.60, 16.12, "SYSTEM DEFENSE & ARCHITECTURE SPECIFICATION • MULTIMODAL DEEP LEARNING • PYTORCH & GRADIO",
+            ha='left', va='top', fontsize=7.4, fontweight='bold', color='#475569')
 
-    ax.text(0.55, 15.82, "NewsGuard: Multimodal News Authenticity Detection",
-            ha='left', va='top', fontsize=18.0, fontweight='bold', color='#091e42')
+    ax.text(0.60, 15.82, "NewsGuard: Multimodal News Authenticity Detection",
+            ha='left', va='top', fontsize=18.5, fontweight='bold', color='#091e42')
 
-    ax.text(0.55, 15.35, "Triangulating text semantics, deep vision, and physical JPEG/noise forensics to detect fake news ...and catch reused photos.",
-            ha='left', va='top', fontsize=8.7, style='italic', color='#334155')
+    ax.text(0.60, 15.36, "Triangulating text semantics, deep vision, and physical JPEG/noise forensics to detect fake news ...and catch reused photos.",
+            ha='left', va='top', fontsize=8.6, style='italic', color='#334155')
 
-    # Right Header Info: UPES & Student Details
-    ax.text(11.45, 16.15, "UPES", ha='right', va='top', fontsize=19.0, fontweight='bold', color='#0284c7')
-    ax.text(11.45, 15.72, "UNIVERSITY WITH A PURPOSE", ha='right', va='top', fontsize=6.6, fontweight='bold', color='#64748b')
-    ax.text(11.45, 15.42, "Piyush Rawat", ha='right', va='top', fontsize=11.0, fontweight='bold', color=PRIMARY_NAVY)
-    ax.text(11.45, 15.18, "Author ID: piyushrawat31", ha='right', va='top', fontsize=7.8, color=TEXT_MUTED)
+    # Right Header Info: Technical Project Metadata (No Institution, No Personal Names, No Dates)
+    ax.text(11.40, 16.12, "PRODUCTION AI DEFENSE", ha='right', va='top', fontsize=11.5, fontweight='bold', color='#0284c7')
+    ax.text(11.40, 15.78, "Autonomous Multimodal Triage", ha='right', va='top', fontsize=7.6, fontweight='bold', color='#1e293b')
+    ax.text(11.40, 15.54, "Architecture: Hybrid Tripartite + 7-Ch U-Net", ha='right', va='top', fontsize=6.8, color=TEXT_MUTED)
+    ax.text(11.40, 15.34, "Reproducibility Seed: 42 • Config: 27593ac5", ha='right', va='top', fontsize=6.8, color=TEXT_MUTED)
 
-    # 5 Uniform Horizontal Badges spanning exactly 0.55 to 11.45 (Total width: 10.90 in)
+    # 5 Uniform Horizontal Badges spanning exactly 0.60 to 11.40 (Total width: 10.80 in)
     badge_data = [
-        ("0 Leakage (pHash)", '#0369a1', '#e0f2fe'),
+        ("0 Leakage (64-bit pHash)", '#0369a1', '#e0f2fe'),
         ("12,000 Balanced Samples", '#4338ca', '#e0e7ff'),
-        ("5-Fold Soft Voting", '#15803d', '#dcfce7'),
-        ("67 Tests (100% Pass)", '#0f766e', '#ccfbf1'),
+        ("5-Fold Soft Voting Ensemble", '#15803d', '#dcfce7'),
+        ("67 Unit Tests (100% Pass)", '#0f766e', '#ccfbf1'),
         ("0.21 ms Forward Latency", '#b45309', '#fef3c7'),
     ]
-    total_avail_w = 10.90
+    total_avail_w = 10.80
     b_gap = 0.16
-    b_width = (total_avail_w - 4 * b_gap) / 5  # Exactly 2.052 inches each
-    bx = 0.55
+    b_width = (total_avail_w - 4 * b_gap) / 5  # 2.032 inches each
+    bx = 0.60
     for b_text, text_c, bg_c in badge_data:
-        p = patches.FancyBboxPatch((bx, 14.50), b_width, 0.28, boxstyle="round,pad=0.02,rounding_size=0.08",
+        p = patches.FancyBboxPatch((bx, 14.54), b_width, 0.28, boxstyle="round,pad=0.02,rounding_size=0.08",
                                    facecolor=bg_c, edgecolor=text_c, linewidth=0.8)
         ax.add_patch(p)
-        ax.text(bx + b_width/2, 14.64, b_text, ha='center', va='center', fontsize=7.2, fontweight='bold', color=text_c)
+        ax.text(bx + b_width/2, 14.68, b_text, ha='center', va='center', fontsize=7.0, fontweight='bold', color=text_c)
         bx += b_width + b_gap
 
     # =========================================================================
     # COLUMN LAYOUT CONSTANTS
     # =========================================================================
-    CW = 3.48  # Card width
-    C1_X = 0.55
-    C2_X = 4.26
-    C3_X = 7.97
+    CW = 3.36  # Width of each card column
+    C1_X = 0.60
+    C2_X = 4.32
+    C3_X = 8.04
 
     # =========================================================================
-    # COLUMN 1 (x: 0.55 to 4.03, width: 3.48)
+    # COLUMN 1 (x: 0.60 to 3.96, width: 3.36)
     # =========================================================================
 
     # -------------------------------------------------------------------------
-    # CARD 1: THE PROBLEM WE PICKED
+    # CARD 1: THE PROBLEM & CORE MOTIVATION
     # -------------------------------------------------------------------------
-    c1_y, c1_h = 11.65, 2.65
+    c1_y, c1_h = 11.85, 2.60
     draw_card(C1_X, c1_y, CW, c1_h)
-    draw_section_header(1, "The problem we picked", "the hidden blindspots of single-modality news verification", C1_X, c1_y + c1_h)
+    draw_section_header(1, "The Problem & Core Motivation", "blindspots of single-modality verification", C1_X, c1_y + c1_h)
 
     c1_text = (
-        "Online misinformation has evolved beyond pure text fabrications.\n"
-        "Modern deception pairs authentic, unaltered historical photos with\n"
-        "provocative fake headlines, or inserts spliced digital edits into\n"
+        "Online misinformation has evolved beyond pure text.\n"
+        "Modern deception pairs authentic historical photos with\n"
+        "fabricated breaking news, or splices digital edits into\n"
         "otherwise genuine press releases.\n\n"
-        "• Text-Only NLP models (BERT, RoBERTa) miss manipulated photos.\n"
-        "• Vision models miss pristine photos reused with swapped text."
+        "• Text-Only NLP: Completely blind to image tampering.\n"
+        "• Vision-Only CNNs: Miss truthful photos with fake text."
     )
-    ax.text(C1_X + 0.18, c1_y + c1_h - 0.64, c1_text, ha='left', va='top', fontsize=6.6, color=TEXT_MAIN, linespacing=1.28)
+    ax.text(C1_X + 0.18, c1_y + c1_h - 0.58, c1_text, ha='left', va='top', fontsize=6.4, color=TEXT_MAIN, linespacing=1.24)
 
     # Highlight box at bottom of Card 1
-    hb1 = patches.FancyBboxPatch((C1_X + 0.15, c1_y + 0.12), CW - 0.30, 0.52, boxstyle="round,pad=0.02,rounding_size=0.05",
+    hb1 = patches.FancyBboxPatch((C1_X + 0.15, c1_y + 0.12), CW - 0.30, 0.50, boxstyle="round,pad=0.02,rounding_size=0.05",
                                  facecolor=BOX_YELLOW, edgecolor=BOX_YELLOW_BORDER, linewidth=1.0)
     ax.add_patch(hb1)
     goal_txt = (
-        "Our goal: Build a tripartite triage assistant that concurrently evaluates\n"
-        "text semantics, deep vision, and physical JPEG/noise forensics with\n"
+        "Tripartite Goal: Concurrently evaluate text semantics,\n"
+        "deep vision, and physical JPEG/noise forensics with\n"
         "zero train/test data leakage."
     )
-    ax.text(C1_X + 0.22, c1_y + 0.52, goal_txt, ha='left', va='top', fontsize=6.5, color='#854d0e', fontweight='bold', linespacing=1.25)
+    ax.text(C1_X + 0.22, c1_y + 0.50, goal_txt, ha='left', va='top', fontsize=6.3, color='#854d0e', fontweight='bold', linespacing=1.20)
 
     # -------------------------------------------------------------------------
-    # CARD 2: MEET THE DASHBOARD
+    # CARD 2: 12,000-SAMPLE DATASET & LEAK-FREE SPLIT (PROMINENTLY FEATURED)
     # -------------------------------------------------------------------------
-    c2_y, c2_h = 8.55, 2.90
+    c2_y, c2_h = 8.10, 3.45
     draw_card(C1_X, c2_y, CW, c2_h)
-    draw_section_header(2, "Meet the dashboard", "interactive fact-checking web UI on localhost:7860", C1_X, c2_y + c2_h)
+    draw_section_header(2, "Dataset & Leak-Free Grouped Split", "12,000 samples • 64-bit pHash deduplication", C1_X, c2_y + c2_h)
 
-    c2_text = (
-        "We built a production-grade, human-in-the-loop web interface (`ng/app.py`)\n"
-        "enabling real-time multi-modal claim verification:\n\n"
-        "• 6 One-Click Test Cases: Preloaded authentic stories (Diplomatic Summit,\n"
-        "  Obama Spliced Dance, Reused Flood, Oscars Alteration, Satire).\n"
-        "• Pixel Manipulation Heatmap: Overlays glowing red tampering regions.\n"
-        "• Calibrated Confidence Gauge: Displays temperature-scaled probabilities."
+    c2_intro = (
+        "Most multimodal datasets suffer from silent visual leakage\n"
+        "where identical or cropped photos appear in both train and\n"
+        "test splits. NewsGuard enforces strict leak-free partitioning:"
     )
-    ax.text(C1_X + 0.18, c2_y + c2_h - 0.64, c2_text, ha='left', va='top', fontsize=6.5, color=TEXT_MAIN, linespacing=1.28)
+    ax.text(C1_X + 0.18, c2_y + c2_h - 0.58, c2_intro, ha='left', va='top', fontsize=6.4, color=TEXT_MAIN, linespacing=1.22)
+
+    # Visual Partition Box Inside Card 2
+    sp_box = patches.FancyBboxPatch((C1_X + 0.15, c2_y + 0.72), CW - 0.30, 1.45, boxstyle="round,pad=0.02,rounding_size=0.05",
+                                    facecolor='#f8fafc', edgecolor='#cbd5e1', linewidth=0.8)
+    ax.add_patch(sp_box)
+
+    ax.text(C1_X + 0.25, c2_y + 2.05, "64-bit DCT Perceptual Hashing (pHash):", ha='left', va='top', fontsize=6.4, fontweight='bold', color=ACCENT_BLUE)
+    ax.text(C1_X + 0.25, c2_y + 1.88, "• Clusters near-identical & cropped images at Hamming dist <= 6.", ha='left', va='top', fontsize=6.0, color=TEXT_MAIN)
+    ax.text(C1_X + 0.25, c2_y + 1.72, "• NetworkX assigns entire clusters to one split only: Train ∩ Test = ∅.", ha='left', va='top', fontsize=6.0, color=TEXT_MAIN)
+
+    ax.text(C1_X + 0.25, c2_y + 1.50, "Stratified Partition Structure:", ha='left', va='top', fontsize=6.4, fontweight='bold', color=PRIMARY_NAVY)
+    ax.text(C1_X + 0.25, c2_y + 1.33, "• Dev Split (85%): 10,200 posts (5-Fold CV: 8,160 train / 2,040 val).", ha='left', va='top', fontsize=6.0, color=TEXT_MAIN)
+    ax.text(C1_X + 0.25, c2_y + 1.17, "• Held-Out Test (15%): 1,800 posts (Permanently locked benchmark).", ha='left', va='top', fontsize=6.0, color=TEXT_MAIN)
+    ax.text(C1_X + 0.25, c2_y + 1.01, "• Challenge Pairs: 12,000 matched vs swapped out-of-context posts.", ha='left', va='top', fontsize=6.0, color=TEXT_MAIN)
+    ax.text(C1_X + 0.25, c2_y + 0.85, "• Balanced across all 6 classes (True, Satire, Misleading, Spliced...).", ha='left', va='top', fontsize=6.0, color=TEXT_MUTED)
+
+    # Bottom Callout Chip
+    c2_chip = patches.FancyBboxPatch((C1_X + 0.15, c2_y + 0.12), CW - 0.30, 0.48, boxstyle="round,pad=0.02,rounding_size=0.04",
+                                     facecolor=BOX_GREEN, edgecolor=BOX_GREEN_BORDER, linewidth=0.8)
+    ax.add_patch(c2_chip)
+    c2_chip_text = "GUARANTEED ZERO TRAIN-TEST LEAKAGE\nSplit Hash: 37296e3eb28d91d6 • Seed: 42 Deterministic"
+    ax.text(C1_X + CW/2, c2_y + 0.36, c2_chip_text, ha='center', va='center', fontsize=6.2, fontweight='bold', color='#15803d', linespacing=1.25)
+
+    # -------------------------------------------------------------------------
+    # CARD 3: INTERACTIVE WEB DASHBOARD
+    # -------------------------------------------------------------------------
+    c3_y, c3_h = 4.85, 2.90
+    draw_card(C1_X, c3_y, CW, c3_h)
+    draw_section_header(3, "Human-in-the-Loop Web Dashboard", "production triage interface on localhost:7860", C1_X, c3_y + c3_h)
+
+    c3_text = (
+        "We built a responsive web interface (`ng/app.py`) empowering\n"
+        "human fact-checkers to inspect claims with forensic depth:\n\n"
+        "• 6 One-Click Test Cases: Preloaded authentic stories (Diplomatic\n"
+        "  Summit, Spliced Speech, Historical Flood, Oscars Edit, Satire).\n"
+        "• Pixel Manipulation Heatmap: Overlays glowing red edit regions.\n"
+        "• Temperature Calibrated Gauge: ECE calibrated probabilities."
+    )
+    ax.text(C1_X + 0.18, c3_y + c3_h - 0.58, c3_text, ha='left', va='top', fontsize=6.3, color=TEXT_MAIN, linespacing=1.24)
 
     # Mini UI Mockup box
-    uibox = patches.FancyBboxPatch((C1_X + 0.16, c2_y + 0.14), CW - 0.32, 0.56, boxstyle="round,pad=0.02,rounding_size=0.04",
+    uibox = patches.FancyBboxPatch((C1_X + 0.16, c3_y + 0.14), CW - 0.32, 0.54, boxstyle="round,pad=0.02,rounding_size=0.04",
                                    facecolor='#0f172a', edgecolor='#38bdf8', linewidth=1.0)
     ax.add_patch(uibox)
-    ax.text(C1_X + CW/2, c2_y + 0.50, "VERDICT: [HIGH RISK / TAMPERED]", ha='center', va='top', fontsize=7.8, fontweight='bold', color='#ef4444')
-    ax.text(C1_X + CW/2, c2_y + 0.28, "Altered Area: 11.4%  |  Consistency: 0.18  |  P(Fake): 94.2%", ha='center', va='top', fontsize=6.5, color='#cbd5e1')
+    ax.text(C1_X + CW/2, c3_y + 0.48, "TRIAGE: [HIGH RISK / MANIPULATED]", ha='center', va='top', fontsize=7.4, fontweight='bold', color='#ef4444')
+    ax.text(C1_X + CW/2, c3_y + 0.26, "Altered Area: 11.4%  |  Consistency: 0.18  |  P(Fake): 94.2%", ha='center', va='top', fontsize=6.2, color='#cbd5e1')
 
     # -------------------------------------------------------------------------
-    # CARD 3: WHAT HAPPENS EVERY CLAIM CHECK
+    # CARD 4: COMPUTATIONAL FOOTPRINT & COMPLEXITY
     # -------------------------------------------------------------------------
-    c3_y, c3_h = 5.15, 3.20
-    draw_card(C1_X, c3_y, CW, c3_h)
-    draw_section_header(3, "What happens every claim check", "end-to-end execution across 4 parallel pathways", C1_X, c3_y + c3_h)
-
-    # Sleek visual mini pipeline flowchart
-    pipe_steps = [("1. Ingest", '#0284c7'), ("2. Features", '#4f46e5'), ("3. Forensics", '#0d9488'), ("4. Verdict", '#16a34a')]
-    step_w = 0.68
-    step_gap = 0.16
-    start_px = C1_X + 0.18
-    py_pipe = c3_y + c3_h - 0.96
-    for s_idx, (s_name, s_col) in enumerate(pipe_steps):
-        px = start_px + s_idx * (step_w + step_gap)
-        sb = patches.FancyBboxPatch((px, py_pipe), step_w, 0.28, boxstyle="round,pad=0.02,rounding_size=0.04",
-                                    facecolor='#f8fafc', edgecolor=s_col, linewidth=1.0)
-        ax.add_patch(sb)
-        ax.text(px + step_w/2, py_pipe + 0.14, s_name, ha='center', va='center', fontsize=6.6, fontweight='bold', color=s_col)
-        if s_idx < len(pipe_steps) - 1:
-            ax.annotate("", xy=(px + step_w + step_gap - 0.02, py_pipe + 0.14),
-                        xytext=(px + step_w + 0.02, py_pipe + 0.14),
-                        arrowprops=dict(arrowstyle="->", color='#94a3b8', lw=1.0))
-
-    c3_desc = (
-        "• Dual Representation: DistilBERT extracts 768-D [CLS] headline token;\n"
-        "  ResNet-50 extracts 2048-D global scene feature embeddings.\n"
-        "• Forensics Engine: ELA (JPEG Q=90) + 3-filter Spatial Rich Model (SRM).\n"
-        "• 7-Channel ResNet-34 U-Net: Segments pixel-level tampering heatmaps.\n"
-        "• ConsistencyHead: Compares cosine alignment in shared 256-D metric space.\n"
-        "• Dual-Head MLP Ensemble: 5-Fold soft voting outputs 6-way & 2-way triage."
-    )
-    ax.text(C1_X + 0.18, py_pipe - 0.14, c3_desc, ha='left', va='top', fontsize=6.5, color=TEXT_MAIN, linespacing=1.26)
-
-    # -------------------------------------------------------------------------
-    # CARD 9: COMPLEXITY & PARAMETERS AT A GLANCE
-    # -------------------------------------------------------------------------
-    c9_y, c9_h = 0.60, 4.35
-    draw_card(C1_X, c9_y, CW, c9_h)
-    draw_section_header(9, "Complexity & parameters at a glance", "engineering footprint on GTX 1650 (4GB VRAM)", C1_X, c9_y + c9_h)
+    c4_y, c4_h = 0.65, 3.85
+    draw_card(C1_X, c4_y, CW, c4_h)
+    draw_section_header(4, "Footprint & Complexity At A Glance", "engineering metrics on GTX 1650 (4GB VRAM)", C1_X, c4_y + c4_h)
 
     table_data = [
         ["Model Component", "Params", "Input Dim", "Latency"],
@@ -218,187 +221,168 @@ def generate_poster():
         ["Dual-Head MLP (5-Fold)", "298 K", "262-D Vector", "0.21 ms"],
         ["NumPy Scratch MLP", "107 K", "262-D Vector", "0.11 ms"]
     ]
-    ty = c9_y + c9_h - 0.68
-    col_x = [C1_X + 0.18, C1_X + 1.65, C1_X + 2.40, C1_X + 2.98]
+    ty = c4_y + c4_h - 0.62
+    col_x = [C1_X + 0.16, C1_X + 1.55, C1_X + 2.28, C1_X + 2.85]
     for row_idx, r in enumerate(table_data):
         is_h = (row_idx == 0)
         fc = PRIMARY_NAVY if is_h else TEXT_MAIN
         fw = 'bold' if is_h else 'normal'
         for ci, cell in enumerate(r):
-            ax.text(col_x[ci], ty, cell, ha='left', va='top', fontsize=6.6, fontweight=fw, color=fc)
-        ty -= 0.34
+            ax.text(col_x[ci], ty, cell, ha='left', va='top', fontsize=6.2, fontweight=fw, color=fc)
+        ty -= 0.30
         if is_h:
-            ax.plot([C1_X + 0.15, C1_X + CW - 0.15], [ty + 0.14, ty + 0.14], color='#cbd5e1', lw=0.8)
+            ax.plot([C1_X + 0.14, C1_X + CW - 0.14], [ty + 0.12, ty + 0.12], color='#cbd5e1', lw=0.8)
 
-    c9_note = (
-        "Total Classification Forward Pass: 0.21 ms (P50) / 0.40 ms (P95)\n"
-        "Full Multimodal Pipeline End-to-End: ~2.24s (Feature extraction + U-Net)\n"
-        "VRAM Efficiency: Peak RSS 15.79 MB during classification triage."
+    c4_note = (
+        "Forward Classification Pass: 0.21 ms (P50) / 0.40 ms (P95)\n"
+        "Full End-to-End Pipeline: ~2.24s (Feature extraction + U-Net)\n"
+        "Peak RSS: 15.79 MB during classification triage."
     )
-    ax.text(C1_X + 0.18, c9_y + 0.92, c9_note, ha='left', va='top', fontsize=6.5, style='italic', color=TEXT_MUTED, linespacing=1.25)
+    ax.text(C1_X + 0.18, c4_y + 0.82, c4_note, ha='left', va='top', fontsize=6.1, style='italic', color=TEXT_MUTED, linespacing=1.20)
 
     # =========================================================================
-    # COLUMN 2 (x: 4.26 to 7.74, width: 3.48)
+    # COLUMN 2 (x: 4.32 to 7.68, width: 3.36)
     # =========================================================================
 
     # -------------------------------------------------------------------------
-    # CARD 4: WHICH FEATURES DETECT WHAT? (2x2 Grid matching sample poster)
+    # CARD 5: END-TO-END PIPELINE EXECUTION
     # -------------------------------------------------------------------------
-    c4_y, c4_h = 11.65, 2.65
-    draw_card(C2_X, c4_y, CW, c4_h)
-    draw_section_header(4, "Which features detect what?", "decision 1: we built four representations and raced them", C2_X, c4_y + c4_h)
-
-    # 2x2 Grid of sub-cards with clear gaps
-    box_w = 1.48
-    box_h = 0.82
-    bx1 = C2_X + 0.18
-    bx2 = C2_X + 1.82
-    by1 = c4_y + 1.12
-    by2 = c4_y + 0.18
-
-    # Top-Left: TEXT TOKENS
-    p_tl = patches.FancyBboxPatch((bx1, by1), box_w, box_h, boxstyle="round,pad=0.02,rounding_size=0.04",
-                                  facecolor='#f8fafc', edgecolor='#cbd5e1', linewidth=0.8)
-    ax.add_patch(p_tl)
-    ax.text(bx1 + 0.08, by1 + box_h - 0.10, "TEXT TOKENS", ha='left', va='top', fontsize=6.8, fontweight='bold', color=ACCENT_BLUE)
-    ax.text(bx1 + 0.08, by1 + box_h - 0.28, "DistilBERT (768-D)\nFlags clickbait, emotional\nwords & biased syntax.", ha='left', va='top', fontsize=6.3, color=TEXT_MAIN, linespacing=1.20)
-
-    # Top-Right: RESNET VISION
-    p_tr = patches.FancyBboxPatch((bx2, by1), box_w, box_h, boxstyle="round,pad=0.02,rounding_size=0.04",
-                                  facecolor='#f8fafc', edgecolor='#cbd5e1', linewidth=0.8)
-    ax.add_patch(p_tr)
-    ax.text(bx2 + 0.08, by1 + box_h - 0.10, "RESNET VISION", ha='left', va='top', fontsize=6.8, fontweight='bold', color=ACCENT_INDIGO)
-    ax.text(bx2 + 0.08, by1 + box_h - 0.28, "ResNet-50 (2048-D)\nEncodes global scene\nsemantics & objects.", ha='left', va='top', fontsize=6.3, color=TEXT_MAIN, linespacing=1.20)
-
-    # Bottom-Left: FORENSICS
-    p_bl = patches.FancyBboxPatch((bx1, by2), box_w, box_h, boxstyle="round,pad=0.02,rounding_size=0.04",
-                                  facecolor='#f8fafc', edgecolor='#cbd5e1', linewidth=0.8)
-    ax.add_patch(p_bl)
-    ax.text(bx1 + 0.08, by2 + box_h - 0.10, "JPEG FORENSICS", ha='left', va='top', fontsize=6.8, fontweight='bold', color=ACCENT_TEAL)
-    ax.text(bx1 + 0.08, by2 + box_h - 0.28, "ELA + SRM (6-D)\nDetects compression &\nnoise inconsistencies.", ha='left', va='top', fontsize=6.3, color=TEXT_MAIN, linespacing=1.20)
-
-    # Bottom-Right: OUR WINNER (Green)
-    p_br = patches.FancyBboxPatch((bx2, by2), box_w, box_h, boxstyle="round,pad=0.02,rounding_size=0.04",
-                                  facecolor=BOX_GREEN, edgecolor=BOX_GREEN_BORDER, linewidth=1.0)
-    ax.add_patch(p_br)
-    ax.text(bx2 + 0.08, by2 + box_h - 0.10, "DP / OUR WINNER", ha='left', va='top', fontsize=6.8, fontweight='bold', color='#15803d')
-    ax.text(bx2 + 0.08, by2 + box_h - 0.28, "Canonical 262-D Vector\n128 Vision + 128 Text\n+ 6 Forensics (Optimal).", ha='left', va='top', fontsize=6.3, color='#166534', fontweight='bold', linespacing=1.20)
-
-    # -------------------------------------------------------------------------
-    # CARD 5: HOW DO WE CATCH MANIPULATED PHOTOS?
-    # -------------------------------------------------------------------------
-    c5_y, c5_h = 8.55, 2.90
+    c5_y, c5_h = 11.25, 3.20
     draw_card(C2_X, c5_y, CW, c5_h)
-    draw_section_header(5, "How do we catch manipulated photos?", "decision 2: 7-channel ResNet-34 U-Net manipulation segmentation", C2_X, c5_y + c5_h)
+    draw_section_header(5, "End-to-End Pipeline Execution", "4 concurrent pathways for every claim check", C2_X, c5_y + c5_h)
 
-    c5_text = (
-        "Standard convolutional networks evaluate only RGB pixels, easily missing\n"
-        "expert digital copy-move edits. NewsGuard feeds physical forensic physics\n"
-        "directly into the first layer of a ResNet-34 U-Net architecture:\n\n"
-        "• Channels 1–3: Native RGB image (384 × 384 resolution)\n"
-        "• Channel 4: Error Level Analysis (ELA) resaved at JPEG Quality=90\n"
-        "• Channels 5–7: Spatial Rich Model (SRM) high-pass noise filters (H, V, Diag)\n\n"
-        "Triage Rule: Any article with >= 8% altered area automatically escalates to High Risk."
+    # Sleek visual mini pipeline flowchart
+    pipe_steps = [("1. Ingest", '#0284c7'), ("2. Features", '#4f46e5'), ("3. Forensics", '#0d9488'), ("4. Triage", '#16a34a')]
+    step_w = 0.65
+    step_gap = 0.15
+    start_px = C2_X + 0.18
+    py_pipe = c5_y + c5_h - 0.90
+    for s_idx, (s_name, s_col) in enumerate(pipe_steps):
+        px = start_px + s_idx * (step_w + step_gap)
+        sb = patches.FancyBboxPatch((px, py_pipe), step_w, 0.28, boxstyle="round,pad=0.02,rounding_size=0.04",
+                                    facecolor='#f8fafc', edgecolor=s_col, linewidth=1.0)
+        ax.add_patch(sb)
+        ax.text(px + step_w/2, py_pipe + 0.14, s_name, ha='center', va='center', fontsize=6.4, fontweight='bold', color=s_col)
+        if s_idx < len(pipe_steps) - 1:
+            ax.annotate("", xy=(px + step_w + step_gap - 0.02, py_pipe + 0.14),
+                        xytext=(px + step_w + 0.02, py_pipe + 0.14),
+                        arrowprops=dict(arrowstyle="->", color='#94a3b8', lw=1.0))
+
+    c5_desc = (
+        "• Dual Representation: DistilBERT extracts 768-D [CLS] token;\n"
+        "  ResNet-50 extracts 2048-D global scene features.\n"
+        "• Forensics Engine: ELA (JPEG Q=90) + 3 SRM high-pass spatial filters.\n"
+        "• Parallel U-Net: 7-Channel ResNet-34 predicts tampering masks.\n"
+        "• Metric Head: ConsistencyHead tests cosine alignment in 256-D space.\n"
+        "• 5-Fold Ensemble: 262-D vector outputs 6-way and 2-way verdicts."
     )
-    ax.text(C2_X + 0.18, c5_y + c5_h - 0.64, c5_text, ha='left', va='top', fontsize=6.5, color=TEXT_MAIN, linespacing=1.28)
+    ax.text(C2_X + 0.18, py_pipe - 0.14, c5_desc, ha='left', va='top', fontsize=6.3, color=TEXT_MAIN, linespacing=1.24)
 
     # -------------------------------------------------------------------------
-    # CARD 6: WHEN PHOTOS ARE REAL, BUT TEXT IS FAKE
+    # CARD 6: PHYSICS-BASED FORENSIC IMAGE ANALYSIS
     # -------------------------------------------------------------------------
-    c6_y, c6_h = 5.15, 3.20
+    c6_y, c6_h = 7.90, 3.00
     draw_card(C2_X, c6_y, CW, c6_h)
-    draw_section_header(6, "When photos are real, but text is fake", "the out-of-context headline reuse challenge ('cheapfakes')", C2_X, c6_y + c6_h)
+    draw_section_header(6, "Physics-Based Forensic Analysis", "uncovering hidden compression & noise traces", C2_X, c6_y + c6_h)
 
     c6_text = (
-        "The most pervasive misinformation today is not AI synthesis, but 'cheapfakes':\n"
-        "reusing an authentic historical photo under a fabricated breaking headline.\n\n"
-        "How NewsGuard Solves Cross-Modal Deception:\n"
-        "• Trained on 12,000 matched vs. swapped image-text pairs (`swapped_pairs.csv`).\n"
-        "• ConsistencyHead projects ResNet-50 visual and DistilBERT semantic vectors\n"
-        "  into a shared 256-D normalized metric embedding space.\n"
-        "• Cosine alignment < 0.20 immediately flags out-of-context caption reuse."
+        "Standard neural networks only evaluate RGB pixels, often failing\n"
+        "to catch expert copy-move splices. NewsGuard computes physical\n"
+        "forensic artifacts from the underlying image structure:\n\n"
+        "• Error Level Analysis (ELA): Re-compresses image at JPEG Q=90\n"
+        "  and measures pixel error variance. Spliced patches exhibit\n"
+        "  sharply mismatched compression error.\n"
+        "• Spatial Rich Model (SRM): Applies 3 high-pass filter kernels\n"
+        "  (horizontal, vertical, diagonal) to detect sensor noise anomalies.\n"
+        "• Produces 6-D forensic statistics integrated into final decision."
     )
-    ax.text(C2_X + 0.18, c6_y + c6_h - 0.64, c6_text, ha='left', va='top', fontsize=6.5, color=TEXT_MAIN, linespacing=1.28)
+    ax.text(C2_X + 0.18, c6_y + c6_h - 0.58, c6_text, ha='left', va='top', fontsize=6.3, color=TEXT_MAIN, linespacing=1.24)
+
+    # -------------------------------------------------------------------------
+    # CARD 7: PIXEL MANIPULATION HEATMAP (7-CH U-NET)
+    # -------------------------------------------------------------------------
+    c7_y, c7_h = 4.35, 3.20
+    draw_card(C2_X, c7_y, CW, c7_h)
+    draw_section_header(7, "Pixel-Level Manipulation Heatmap", "7-channel ResNet-34 U-Net spatial segmentation", C2_X, c7_y + c7_h)
+
+    c7_text = (
+        "Rather than treating image forgery as a black box, NewsGuard\n"
+        "stacks physical forensic channels directly into a U-Net encoder:\n\n"
+        "• Input Tensor: 384 × 384 × 7 channels:\n"
+        "  - Channels 1–3: Native RGB image\n"
+        "  - Channel 4: Error Level Analysis (JPEG Q=90 resaved)\n"
+        "  - Channels 5–7: SRM High-Pass Noise Residuals (H, V, Diag)\n\n"
+        "• Automated Escalation Rule: Any article with >= 8% altered\n"
+        "  area is automatically flagged as High Risk / Tampered."
+    )
+    ax.text(C2_X + 0.18, c7_y + c7_h - 0.58, c7_text, ha='left', va='top', fontsize=6.3, color=TEXT_MAIN, linespacing=1.22)
+
+    # Highlight box in Card 7
+    c7_box = patches.FancyBboxPatch((C2_X + 0.15, c7_y + 0.12), CW - 0.30, 0.46, boxstyle="round,pad=0.02,rounding_size=0.04",
+                                    facecolor='#f8fafc', edgecolor='#cbd5e1', linewidth=0.8)
+    ax.add_patch(c7_box)
+    ax.text(C2_X + CW/2, c7_y + 0.35, "Forensic Stacking Boosts Splicing IoU: 0.012 -> 0.052", ha='center', va='center', fontsize=6.4, fontweight='bold', color=ACCENT_INDIGO)
+
+    # -------------------------------------------------------------------------
+    # CARD 8: OUT-OF-CONTEXT 'CHEAPFAKE' DETECTION
+    # -------------------------------------------------------------------------
+    c8_y, c8_h = 0.65, 3.35
+    draw_card(C2_X, c8_y, CW, c8_h)
+    draw_section_header(8, "Out-of-Context 'Cheapfake' Detection", "catching authentic photos reused with fake text", C2_X, c8_y + c8_h)
+
+    c8_text = (
+        "The most pervasive misinformation today is not AI deepfakes,\n"
+        "but 'cheapfakes': pairing a genuine historical photo with a\n"
+        "fabricated breaking rumor.\n\n"
+        "• ConsistencyHead projects ResNet-50 visual features and\n"
+        "  DistilBERT text embeddings into a shared 256-D metric space.\n"
+        "• Cosine alignment < 0.20 immediately flags caption reuse."
+    )
+    ax.text(C2_X + 0.18, c8_y + c8_h - 0.58, c8_text, ha='left', va='top', fontsize=6.3, color=TEXT_MAIN, linespacing=1.24)
 
     # Visual demonstration box
-    cs_box = patches.FancyBboxPatch((C2_X + 0.16, c6_y + 0.16), CW - 0.32, 0.60, boxstyle="round,pad=0.02,rounding_size=0.04",
+    cs_box = patches.FancyBboxPatch((C2_X + 0.15, c8_y + 0.14), CW - 0.30, 0.62, boxstyle="round,pad=0.02,rounding_size=0.04",
                                     facecolor='#f8fafc', edgecolor='#cbd5e1', linewidth=0.8)
     ax.add_patch(cs_box)
-    ax.text(C2_X + 0.28, c6_y + 0.58, "Matched Story (Diplomatic Summit):", ha='left', va='top', fontsize=6.5, fontweight='bold', color='#16a34a')
-    ax.text(C2_X + CW - 0.28, c6_y + 0.58, "Cosine = 0.78 (Verified)", ha='right', va='top', fontsize=6.5, fontweight='bold', color='#16a34a')
-    ax.text(C2_X + 0.28, c6_y + 0.34, "Swapped Story (Old Flood + Breaking War):", ha='left', va='top', fontsize=6.5, fontweight='bold', color='#dc2626')
-    ax.text(C2_X + CW - 0.28, c6_y + 0.34, "Cosine = 0.14 (Out of Context)", ha='right', va='top', fontsize=6.5, fontweight='bold', color='#dc2626')
-
-    # -------------------------------------------------------------------------
-    # CARD 10: HOW WE KNOW IT'S RIGHT
-    # -------------------------------------------------------------------------
-    c10_y, c10_h = 0.60, 4.35
-    draw_card(C2_X, c10_y, CW, c10_h)
-    draw_section_header(10, "How we know it's right", "rigorous verification, leak-free splits & automated testing", C2_X, c10_y + c10_h)
-
-    checks = [
-        ("✓ 67 Automated Unit Tests (100% Pass)",
-         "Pytest test suite verifies autograd, ECE temperature scaling,\n"
-         "U-Net masks, VAE representations, and triage threshold logic."),
-        ("✓ Zero Train/Test Data Leakage",
-         "64-bit DCT perceptual hash (pHash) clusters identical/cropped\n"
-         "photos; entire clusters are assigned strictly to one split."),
-        ("✓ Stratified 5-Fold Cross-Validation",
-         "10,200 development posts split into 5 balanced folds (8,160 train\n"
-         "per fold / 2,040 validation) with feature jittering."),
-        ("✓ 1,800 Strictly Held-Out Test Posts",
-         "Permanently locked split evaluated once for gold-standard reporting."),
-        ("✓ Pure NumPy Autograd Verification",
-         "From-scratch tensor engine matches PyTorch gradients to < 1e-7.")
-    ]
-    cy = c10_y + c10_h - 0.68
-    for c_head, c_sub in checks:
-        ax.text(C2_X + 0.18, cy, c_head, ha='left', va='top', fontsize=6.8, fontweight='bold', color=ACCENT_TEAL)
-        cy -= 0.18
-        ax.text(C2_X + 0.32, cy, c_sub, ha='left', va='top', fontsize=6.3, color=TEXT_MAIN, linespacing=1.20)
-        cy -= 0.44
-
-    # Defense stamp / signature box
-    sig_box = patches.FancyBboxPatch((C2_X + 1.85, c10_y + 0.14), 1.45, 0.50, boxstyle="round,pad=0.02,rounding_size=0.04",
-                                     facecolor='#f0fdf4', edgecolor='#86efac', linewidth=0.8)
-    ax.add_patch(sig_box)
-    ax.text(C2_X + 2.57, c10_y + 0.50, "DEFENSE VERIFIED", ha='center', va='top', fontsize=6.8, fontweight='bold', color='#15803d')
-    ax.text(C2_X + 2.57, c10_y + 0.34, "Piyush Rawat  •  21/11/2026", ha='center', va='top', fontsize=6.2, color='#166534')
+    ax.text(C2_X + 0.26, c8_y + 0.58, "Matched Story (Diplomatic Summit):", ha='left', va='top', fontsize=6.3, fontweight='bold', color='#16a34a')
+    ax.text(C2_X + CW - 0.26, c8_y + 0.58, "Cosine = 0.78 (Verified)", ha='right', va='top', fontsize=6.3, fontweight='bold', color='#16a34a')
+    ax.text(C2_X + 0.26, c8_y + 0.32, "Swapped Story (Old Flood + Breaking War):", ha='left', va='top', fontsize=6.3, fontweight='bold', color='#dc2626')
+    ax.text(C2_X + CW - 0.26, c8_y + 0.32, "Cosine = 0.14 (Out of Context)", ha='right', va='top', fontsize=6.3, fontweight='bold', color='#dc2626')
 
     # =========================================================================
-    # COLUMN 3 (x: 7.97 to 11.45, width: 3.48)
+    # COLUMN 3 (x: 8.04 to 11.40, width: 3.36)
     # =========================================================================
 
     # -------------------------------------------------------------------------
-    # CARD 7: EVERY COMPONENT HAS A JOB
+    # CARD 9: COMPLETE ARCHITECTURE BREAKDOWN
     # -------------------------------------------------------------------------
-    c7_y, c7_h = 10.55, 3.75
-    draw_card(C3_X, c7_y, CW, c7_h)
-    draw_section_header(7, "Every deep learning model has a job", "complete architecture breakdown across 7 modules", C3_X, c7_y + c7_h)
+    c9_y, c9_h = 10.95, 3.50
+    draw_card(C3_X, c9_y, CW, c9_h)
+    draw_section_header(9, "Complete Architecture Breakdown", "7 coordinated modules from input to verdict", C3_X, c9_y + c9_h)
 
     comp_list = [
-        ("1. DistilBERT Transformer", "Extracts 768-D contextual headline semantics."),
-        ("2. ResNet-50 Vision CNN", "Encodes 2048-D global scene features."),
-        ("3. ELA + SRM Forensics", "Computes 6-D physical JPEG & noise statistics."),
-        ("4. ConsistencyHead Metric", "Shared 256-D space for text-image alignment."),
-        ("5. Dual-Head MLP Ensemble", "5-Fold soft voting classifier for 6-way/2-way."),
-        ("6. 7-Channel U-Net Mask", "Segments pixel tampering heatmap & area %."),
-        ("7. NumPy Autograd Engine", "From-scratch tensor engine proving math roots.")
+        ("1. DistilBERT", "Extracts 768-D contextual headline semantics."),
+        ("2. ResNet-50", "Encodes 2048-D global visual scene features."),
+        ("3. ELA + SRM", "Computes 6-D physical JPEG & noise statistics."),
+        ("4. ConsistencyHead", "Shared 256-D space for text-image alignment."),
+        ("5. Dual-Head MLP", "5-Fold soft voting classifier for 6-way/2-way."),
+        ("6. 7-Channel U-Net", "Segments pixel tampering heatmap & area %."),
+        ("7. NumPy Autograd", "From-scratch tensor engine proving math roots.")
     ]
-    py = c7_y + c7_h - 0.68
+    py = c9_y + c9_h - 0.64
     for c_name, c_role in comp_list:
-        ax.text(C3_X + 0.18, py, c_name, ha='left', va='top', fontsize=6.8, fontweight='bold', color=PRIMARY_NAVY)
-        ax.text(C3_X + 0.32, py - 0.16, c_role, ha='left', va='top', fontsize=6.3, color=TEXT_MAIN)
-        py -= 0.42
+        card9_line = f"• {c_name}: {c_role}"
+        ax.text(C3_X + 0.18, py, card9_line, ha='left', va='top', fontsize=6.1, color=TEXT_MAIN)
+        py -= 0.38
 
     # -------------------------------------------------------------------------
-    # CARD 8: WHAT WE FOUND (RESULTS & ABLATION)
+    # CARD 10: QUANTITATIVE BENCHMARK & ABLATION
     # -------------------------------------------------------------------------
-    c8_y, c8_h = 5.15, 5.20
-    draw_card(C3_X, c8_y, CW, c8_h)
-    draw_section_header(8, "What we found: results & ablation", "12,000 samples • evaluated on 1,800 unseen test posts", C3_X, c8_y + c8_h)
+    c10_y, c10_h = 5.65, 4.95
+    draw_card(C3_X, c10_y, CW, c10_h)
+    draw_section_header(10, "Quantitative Benchmark & Ablation", "evaluated on 1,800 strictly unseen test posts", C3_X, c10_y + c10_h)
 
-    ax.text(C3_X + 0.18, c8_y + c8_h - 0.64, "Proof of Multimodal Superiority (2-Way Real vs Fake F1):", ha='left', va='top', fontsize=7.1, fontweight='bold', color=PRIMARY_NAVY)
+    ax.text(C3_X + 0.18, c10_y + c10_h - 0.58, "Proof of Multimodal Superiority (2-Way Real vs Fake F1):", ha='left', va='top', fontsize=6.8, fontweight='bold', color=PRIMARY_NAVY)
 
     ablation_bars = [
         ("Text-Only (DistilBERT)", 0.584, '#94a3b8'),
@@ -407,18 +391,18 @@ def generate_poster():
         ("NewsGuard Single Best", 0.6605, '#38bdf8'),
         ("NewsGuard 5-Fold Ensemble", 0.6786, '#16a34a'),
     ]
-    by = c8_y + c8_h - 0.94
+    by = c10_y + c10_h - 0.86
     for b_label, b_val, b_color in ablation_bars:
-        ax.text(C3_X + 0.18, by, b_label, ha='left', va='center', fontsize=6.6, color=TEXT_MAIN)
-        track = patches.Rectangle((C3_X + 1.75, by - 0.07), 1.20, 0.14, facecolor='#f1f5f9', edgecolor='none')
+        ax.text(C3_X + 0.18, by, b_label, ha='left', va='center', fontsize=6.4, color=TEXT_MAIN)
+        track = patches.Rectangle((C3_X + 1.70, by - 0.07), 1.15, 0.13, facecolor='#f1f5f9', edgecolor='none')
         ax.add_patch(track)
-        bar_w = b_val * 1.20
-        b_patch = patches.Rectangle((C3_X + 1.75, by - 0.07), bar_w, 0.14, facecolor=b_color, edgecolor='none')
+        bar_w = b_val * 1.15
+        b_patch = patches.Rectangle((C3_X + 1.70, by - 0.07), bar_w, 0.13, facecolor=b_color, edgecolor='none')
         ax.add_patch(b_patch)
-        ax.text(C3_X + 1.75 + bar_w + 0.05, by, f"{b_val*100:.1f}%", ha='left', va='center', fontsize=6.6, fontweight='bold', color=b_color)
-        by -= 0.32
+        ax.text(C3_X + 1.70 + bar_w + 0.04, by, f"{b_val*100:.1f}%", ha='left', va='center', fontsize=6.4, fontweight='bold', color=b_color)
+        by -= 0.30
 
-    ax.text(C3_X + 0.18, by - 0.12, "Key Quantitative Benchmark Scores (`runs/report.json`):", ha='left', va='top', fontsize=7.1, fontweight='bold', color=PRIMARY_NAVY)
+    ax.text(C3_X + 0.18, by - 0.10, "Key Benchmark Scores (`runs/report.json`):", ha='left', va='top', fontsize=6.8, fontweight='bold', color=PRIMARY_NAVY)
 
     pills = [
         ("60.86%", "5-Fold Ensemble 6-Way F1\n(+2.48% boost over single)"),
@@ -426,58 +410,64 @@ def generate_poster():
         ("2.11%", "Calibrated ECE\n(Down from 15.34%)"),
         ("0.21 ms", "P50 Forward Latency\n(Real-time triage speed)")
     ]
-    py_c = by - 0.38
+    py_c = by - 0.34
     for i, (m_val, m_lbl) in enumerate(pills):
         col_idx = i % 2
         row_idx = i // 2
-        px = C3_X + 0.18 + col_idx * 1.60
-        py_curr = py_c - row_idx * 0.95
+        px = C3_X + 0.16 + col_idx * 1.54
+        py_curr = py_c - row_idx * 0.90
         
-        mp = patches.FancyBboxPatch((px, py_curr - 0.70), 1.48, 0.70, boxstyle="round,pad=0.02,rounding_size=0.06",
+        mp = patches.FancyBboxPatch((px, py_curr - 0.66), 1.44, 0.66, boxstyle="round,pad=0.02,rounding_size=0.06",
                                     facecolor='#f8fafc', edgecolor='#cbd5e1', linewidth=0.8)
         ax.add_patch(mp)
-        ax.text(px + 0.74, py_curr - 0.20, m_val, ha='center', va='top', fontsize=11.0, fontweight='bold', color=ACCENT_INDIGO)
-        ax.text(px + 0.74, py_curr - 0.46, m_lbl, ha='center', va='top', fontsize=6.3, color=TEXT_MUTED, linespacing=1.20)
+        ax.text(px + 0.72, py_curr - 0.18, m_val, ha='center', va='top', fontsize=10.5, fontweight='bold', color=ACCENT_INDIGO)
+        ax.text(px + 0.72, py_curr - 0.44, m_lbl, ha='center', va='top', fontsize=6.0, color=TEXT_MUTED, linespacing=1.18)
 
     # -------------------------------------------------------------------------
-    # CARD 11: WHAT WE LEARNED & LIMITATIONS
+    # CARD 11: VERIFICATION & HONEST LIMITATIONS
     # -------------------------------------------------------------------------
-    c11_y, c11_h = 0.60, 4.35
+    c11_y, c11_h = 0.65, 4.65
     draw_card(C3_X, c11_y, CW, c11_h)
-    draw_section_header(11, "What we learned & honest limits", "scientific self-awareness & real-world boundary conditions", C3_X, c11_y + c11_h)
+    draw_section_header(11, "Verification & System Limitations", "scientific rigor & real-world boundary conditions", C3_X, c11_y + c11_h)
+
+    checks = [
+        ("✓ 67 Automated Unit Tests Passing", "Full pytest suite verifies autograd, ECE calibration,\nU-Net masks, and triage threshold rules."),
+        ("✓ Zero pHash Cluster Data Leakage", "64-bit DCT perceptual hash guarantees\nTrain ∩ Test = ∅ image clusters."),
+        ("✓ Pure NumPy Autograd Verified", "From-scratch tensor engine matches PyTorch\nnumerical gradients to < 1e-7.")
+    ]
+    vy = c11_y + c11_h - 0.58
+    for c_title, c_desc in checks:
+        card11_check_text = f"{c_title}\n{c_desc}"
+        ax.text(C3_X + 0.18, vy, card11_check_text, ha='left', va='top', fontsize=6.0, color=TEXT_MAIN, linespacing=1.20)
+        vy -= 0.44
 
     limits = [
         ("• Cross-Modal Semantic Gap:",
-         "Abstract headlines ('diplomatic talks stall') paired with generic\n"
-         "press photos naturally yield conservative match scores (< 0.40).\n"
-         "Rather than falsely rejecting them, NewsGuard safely routes them\n"
-         "to the Amber Review queue for human fact-checker verification."),
+         "Abstract headlines ('diplomatic talks stall') paired with stock photos\n"
+         "score low (< 0.40); safely routed to human review rather than falsely rejected."),
         ("• Hardware Optimization:",
-         "Trained on consumer GTX 1650 4GB GPU using parallel feature\n"
-         "precomputation and float32 streaming rather than unfeasible\n"
-         "end-to-end multi-transformer backpropagation."),
+         "Trained on 4GB GPU via precomputed float32 feature caching rather than\n"
+         "unfeasible multi-transformer end-to-end backpropagation."),
         ("• Domain Scope:",
-         "Optimized for static photographs and English text.\n"
-         "Does not process audio tracks or video carousels."),
+         "Optimized for static English text and images (no video/audio tracks)."),
         ("• Future Direction:",
-         "Upgrade separate ResNet and DistilBERT encoders to a joint\n"
-         "zero-shot Vision-Language Foundation Model (CLIP ViT-B/16 or BLIP-2).")
+         "Upgrade to unified Vision-Language model (CLIP ViT-B/16 or BLIP-2).")
     ]
-    ly = c11_y + c11_h - 0.68
+    vy -= 0.04
     for l_head, l_body in limits:
-        ax.text(C3_X + 0.18, ly, l_head, ha='left', va='top', fontsize=6.9, fontweight='bold', color=ACCENT_AMBER)
-        ly -= 0.18
-        ax.text(C3_X + 0.18, ly, l_body, ha='left', va='top', fontsize=6.3, color=TEXT_MAIN, linespacing=1.22)
-        ly -= 0.66
+        ax.text(C3_X + 0.18, vy, l_head, ha='left', va='top', fontsize=6.5, fontweight='bold', color=ACCENT_AMBER)
+        vy -= 0.16
+        ax.text(C3_X + 0.18, vy, l_body, ha='left', va='top', fontsize=6.0, color=TEXT_MAIN, linespacing=1.20)
+        vy -= 0.44
 
     # ==========================================
     # BOTTOM FOOTER
     # ==========================================
-    ax.plot([0.55, 11.45], [0.46, 0.46], color='#cbd5e1', lw=0.8)
-    ax.text(0.55, 0.30, "Presented by: Piyush Rawat • UPES (University of Petroleum and Energy Studies) • Major Project Defense 2026",
-            ha='left', va='top', fontsize=7.5, fontweight='bold', color='#475569')
-    ax.text(11.45, 0.30, "newsguard_v2.0 • 12,000 Samples • 67/67 Tests Passing • Verified Reproducible",
-            ha='right', va='top', fontsize=7.5, style='italic', color='#64748b')
+    ax.plot([0.60, 11.40], [0.46, 0.46], color='#cbd5e1', lw=0.8)
+    ax.text(0.60, 0.30, "NewsGuard: Multimodal News Authenticity Detection • Open Architecture & Benchmark Specification",
+            ha='left', va='top', fontsize=7.4, fontweight='bold', color='#475569')
+    ax.text(11.40, 0.30, "Python 3.12 • PyTorch 2.5 • CUDA 12.1 • 67/67 Tests Passing • Verified Reproducible",
+            ha='right', va='top', fontsize=7.4, style='italic', color='#64748b')
 
     # Save outputs
     ax.set_xlim(0, 12.0)
