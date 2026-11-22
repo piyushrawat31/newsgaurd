@@ -1318,7 +1318,7 @@ def make_pdf_10(out_dir: Path, styles):
 # MAIN RUNNER
 # ==============================================================================
 def generate_all_pdfs():
-    out_dir = Path("jury_ready_project_pdfs")
+    out_dir = Path("understanding_and_study_guide/jury_ready_project_pdfs")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     styles = get_styles()
