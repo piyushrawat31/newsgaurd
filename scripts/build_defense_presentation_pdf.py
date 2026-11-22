@@ -477,12 +477,12 @@ def build_slides_pdf():
         [
             Paragraph(
                 "<b>Test Set Evaluation Benchmarks:</b><br/><br/>"
-                "• <b>Stratified 5-Fold Ensemble Head:</b> <b>60.53% OOF Macro-F1</b> (5-Fold Soft Voting)<br/>"
-                "  <i>Mean fold Macro-F1 = 60.50% &plusmn; 0.45%, Best = 61.14%; 5x inference variance reduction.</i><br/><br/>"
-                "• <b>PyTorch MLP Dual-Head:</b> <b>2-Way F1 = 83.2%</b> (Target &ge; 80%)<br/>"
-                "  <i>AUROC = 95.5% (Target &ge; 90%); superior fake vs genuine ranking.</i><br/><br/>"
-                "• <b>6-Way Credibility Classification:</b> <b>Macro-F1 = 78.5%</b> (Target &ge; 65%)<br/>"
-                "  <i>Classifies Satire, Misleading, Manipulated, False Connection, and Impostor.</i><br/><br/>"
+                "• <b>Stratified 5-Fold Ensemble Head:</b> <b>60.86% Test Macro-F1 (60.00% Acc)</b> on 1,800 test set<br/>"
+                "  <i>Dev Set (10,200 samples: 8,160 tr / 2,040 val): Mean = 59.86% &plusmn; 0.79%, Best = 60.61%.</i><br/><br/>"
+                "• <b>PyTorch Dual-Head (Canonical):</b> <b>2-Way F1 = 66.05%</b>, <b>AUROC = 79.97%</b><br/>"
+                "  <i>5-Fold Ensemble lifts 2-Way F1 to <b>67.86%</b> and AUROC to <b>82.74%</b>.</i><br/><br/>"
+                "• <b>6-Way Credibility Classification:</b> <b>58.38% F1 (Single) &rarr; 60.86% F1 (Ensemble)</b><br/>"
+                "  <i>Balanced 6-way classification across Satire, Misleading, Manipulated, False Connection, Impostor, Genuine.</i><br/><br/>"
                 "• <b>Consistency Head (Out-of-Context):</b> <b>Macro-F1 = 77.8%</b> (Target &ge; 60%)<br/>"
                 "  <i>Contrastive alignment trained on matched vs swapped authentic pairs.</i><br/><br/>"
                 "• <b>7-Channel ResNet-34 U-Net:</b> <b>Mask IoU = 0.052</b> (Target &ge; 0.05)<br/>"

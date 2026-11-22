@@ -108,10 +108,11 @@ The data transformation from raw web data to production weights follows seven di
 
 ### Step 6: Supervised Model Training & Stratified 5-Fold Cross-Validation Ensembling
 * Execute **Stratified 5-Fold Cross-Validation** via `scripts/train_kfold.py`:
-  * Divides all 12,000 samples into 5 stratified partitions balanced across all 6 credibility classes (9,600 train / 2,400 val per fold).
+  * Trains on the 10,200 development set (8,400 Train + 1,800 Val) divided into 5 stratified partitions balanced across all 6 credibility classes (8,160 train / 2,040 val per fold), strictly preserving the 1,800 test samples as an untouched held-out benchmark.
   * Trains 5 distinct `MLPHead` networks using AdamW with cosine annealing and feature jittering ($\sigma = 0.015$) to prevent memorization of proper nouns.
-  * Saves all 5 fold checkpoints: `weights/head_mlp_fold0.pt` through `weights/head_mlp_fold4.pt`.
-  * **Out-of-Fold (OOF) Macro-F1 reaches 60.53%** (Mean fold Macro-F1: 60.50% $\pm$ 0.45%, Best fold: 61.14%), with 60.45% accuracy and 81.68% AUROC.
+  * Saves all 5 fold checkpoints: `weights/head_mlp_fold0.pt` through `weights/head_mlp_fold4.pt` (Fold 2 is saved as canonical `weights/head_mlp.pt`).
+  * **Development Out-of-Fold (OOF) Macro-F1 reaches 59.89%** (Mean fold Macro-F1: 59.86% $\pm$ 0.79%, Best fold: 60.61%), with 59.79% accuracy and 80.65% AUROC.
+  * **Held-Out Test Set Performance (1,800 Samples)**: 5-Fold soft voting ensemble reaches **60.86% 6-Way Macro-F1** (60.00% accuracy, +2.48% boost over single model 58.38%), **67.86% 2-Way Macro-F1**, and **82.74% AUROC**.
   * In production (`ng/pipeline.py`), the `Analyzer` loads all 5 fold heads and averages their softmax probabilities:
     $$\bar{P}(y = c \mid x) = \frac{1}{5}\sum_{k=0}^4 P_k(y = c \mid x)$$
     reducing prediction variance by $5\times$ and eliminating single-split outlier classifications.

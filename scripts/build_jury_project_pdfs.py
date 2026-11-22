@@ -782,22 +782,22 @@ def make_pdf_6(out_dir: Path, styles):
         styles=styles,
     )
 
-    story.append(Paragraph("1. Stratified 5-Fold Cross-Validation Performance (12,000 Samples)", styles["h1"]))
+    story.append(Paragraph("1. Stratified 5-Fold Cross-Validation Performance (10,200 Dev Samples)", styles["h1"]))
     story.append(Paragraph(
-        "NewsGuard was trained across all 12,000 balanced samples using Stratified 5-Fold Cross-Validation (9,600 train / 2,400 val per fold). "
-        "The fold stability demonstrates remarkable consistency across the entire dataset:",
+        "NewsGuard was trained across the 10,200 development samples (8,400 Train + 1,800 Validation) using Stratified 5-Fold Cross-Validation (8,160 train / 2,040 val per fold), strictly preserving the 1,800 test samples as an untouched held-out benchmark. "
+        "The fold stability demonstrates remarkable consistency across all 5 folds:",
         styles["body"]
     ))
 
     # K-Fold Results Table
     kfold_data = [
         [Paragraph("<b>Fold Number</b>", styles["table_cell_header"]), Paragraph("<b>Train Samples</b>", styles["table_cell_header"]), Paragraph("<b>Val Samples</b>", styles["table_cell_header"]), Paragraph("<b>Best Val Macro-F1</b>", styles["table_cell_header"]), Paragraph("<b>Saved Checkpoint</b>", styles["table_cell_header"]), Paragraph("<b>Variance from Mean</b>", styles["table_cell_header"])],
-        [Paragraph("Fold 1", styles["table_cell"]), Paragraph("9,600", styles["table_cell"]), Paragraph("2,400", styles["table_cell"]), Paragraph("<b>60.96%</b>", styles["table_cell_bold"]), Paragraph("<code>head_mlp_fold0.pt</code>", styles["table_cell"]), Paragraph("+0.46%", styles["table_cell"])],
-        [Paragraph("Fold 2 (Best)", styles["table_cell_bold"]), Paragraph("9,600", styles["table_cell_bold"]), Paragraph("2,400", styles["table_cell_bold"]), Paragraph("<b>61.14%</b>", styles["table_cell_bold"]), Paragraph("<code>head_mlp_fold1.pt (Canonical)</code>", styles["table_cell_bold"]), Paragraph("+0.64%", styles["table_cell_bold"])],
-        [Paragraph("Fold 3", styles["table_cell"]), Paragraph("9,600", styles["table_cell"]), Paragraph("2,400", styles["table_cell"]), Paragraph("<b>60.27%</b>", styles["table_cell_bold"]), Paragraph("<code>head_mlp_fold2.pt</code>", styles["table_cell"]), Paragraph("-0.23%", styles["table_cell"])],
-        [Paragraph("Fold 4", styles["table_cell"]), Paragraph("9,600", styles["table_cell"]), Paragraph("2,400", styles["table_cell"]), Paragraph("<b>60.10%</b>", styles["table_cell_bold"]), Paragraph("<code>head_mlp_fold3.pt</code>", styles["table_cell"]), Paragraph("-0.40%", styles["table_cell"])],
-        [Paragraph("Fold 5", styles["table_cell"]), Paragraph("9,600", styles["table_cell"]), Paragraph("2,400", styles["table_cell"]), Paragraph("<b>60.06%</b>", styles["table_cell_bold"]), Paragraph("<code>head_mlp_fold4.pt</code>", styles["table_cell"]), Paragraph("-0.44%", styles["table_cell"])],
-        [Paragraph("<b>Overall OOF</b>", styles["table_cell_bold"]), Paragraph("<b>12,000</b>", styles["table_cell_bold"]), Paragraph("<b>12,000</b>", styles["table_cell_bold"]), Paragraph("<b>60.53% F1 (60.45% Acc)</b>", styles["table_cell_bold"]), Paragraph("<b>5-Fold Soft Voting Ensemble</b>", styles["table_cell_bold"]), Paragraph("<b>&plusmn; 0.45% Std Dev</b>", styles["table_cell_bold"])],
+        [Paragraph("Fold 1", styles["table_cell"]), Paragraph("8,160", styles["table_cell"]), Paragraph("2,040", styles["table_cell"]), Paragraph("<b>60.57%</b>", styles["table_cell_bold"]), Paragraph("<code>head_mlp_fold0.pt</code>", styles["table_cell"]), Paragraph("+0.71%", styles["table_cell"])],
+        [Paragraph("Fold 2 (Best)", styles["table_cell_bold"]), Paragraph("8,160", styles["table_cell_bold"]), Paragraph("2,040", styles["table_cell_bold"]), Paragraph("<b>60.61%</b>", styles["table_cell_bold"]), Paragraph("<code>head_mlp_fold1.pt (Canonical)</code>", styles["table_cell_bold"]), Paragraph("+0.75%", styles["table_cell_bold"])],
+        [Paragraph("Fold 3", styles["table_cell"]), Paragraph("8,160", styles["table_cell"]), Paragraph("2,040", styles["table_cell"]), Paragraph("<b>59.53%</b>", styles["table_cell_bold"]), Paragraph("<code>head_mlp_fold2.pt</code>", styles["table_cell"]), Paragraph("-0.33%", styles["table_cell"])],
+        [Paragraph("Fold 4", styles["table_cell"]), Paragraph("8,160", styles["table_cell"]), Paragraph("2,040", styles["table_cell"]), Paragraph("<b>58.50%</b>", styles["table_cell_bold"]), Paragraph("<code>head_mlp_fold3.pt</code>", styles["table_cell"]), Paragraph("-1.36%", styles["table_cell"])],
+        [Paragraph("Fold 5", styles["table_cell"]), Paragraph("8,160", styles["table_cell"]), Paragraph("2,040", styles["table_cell"]), Paragraph("<b>60.11%</b>", styles["table_cell_bold"]), Paragraph("<code>head_mlp_fold4.pt</code>", styles["table_cell"]), Paragraph("+0.25%", styles["table_cell"])],
+        [Paragraph("<b>Overall Dev OOF</b>", styles["table_cell_bold"]), Paragraph("<b>10,200</b>", styles["table_cell_bold"]), Paragraph("<b>10,200</b>", styles["table_cell_bold"]), Paragraph("<b>59.89% F1 (59.79% Acc)</b>", styles["table_cell_bold"]), Paragraph("<b>5-Fold Soft Voting Ensemble</b>", styles["table_cell_bold"]), Paragraph("<b>&plusmn; 0.79% Std Dev</b>", styles["table_cell_bold"])],
     ]
     t_kfold = Table(kfold_data, colWidths=[80, 70, 70, 100, 114, 70])
     t_kfold.setStyle(TableStyle([
@@ -825,34 +825,42 @@ def make_pdf_6(out_dir: Path, styles):
         [
             Paragraph("<b>Text-Only Baseline</b>", styles["table_cell_bold"]),
             Paragraph("DistilBERT [CLS] + TF-IDF SVD (128-D)", styles["table_cell"]),
-            Paragraph("68.4%", styles["table_cell"]),
-            Paragraph("56.2%", styles["table_cell"]),
-            Paragraph("74.1%", styles["table_cell"]),
+            Paragraph("58.4%", styles["table_cell"]),
+            Paragraph("51.2%", styles["table_cell"]),
+            Paragraph("70.2%", styles["table_cell"]),
             Paragraph("Completely blind to altered or spliced photos.", styles["table_cell"]),
         ],
         [
             Paragraph("<b>Image-Only Baseline</b>", styles["table_cell_bold"]),
             Paragraph("ResNet-50 Pooled Vector (128-D PCA)", styles["table_cell"]),
-            Paragraph("64.2%", styles["table_cell"]),
-            Paragraph("51.8%", styles["table_cell"]),
-            Paragraph("71.5%", styles["table_cell"]),
+            Paragraph("52.1%", styles["table_cell"]),
+            Paragraph("42.6%", styles["table_cell"]),
+            Paragraph("64.5%", styles["table_cell"]),
             Paragraph("Cannot detect real images reused with fake text.", styles["table_cell"]),
         ],
         [
             Paragraph("<b>Physical Forensics Only</b>", styles["table_cell_bold"]),
             Paragraph("6-D ELA + SRM Energy Statistics", styles["table_cell"]),
-            Paragraph("59.1%", styles["table_cell"]),
-            Paragraph("44.3%", styles["table_cell"]),
-            Paragraph("66.8%", styles["table_cell"]),
+            Paragraph("48.0%", styles["table_cell"]),
+            Paragraph("32.4%", styles["table_cell"]),
+            Paragraph("58.1%", styles["table_cell"]),
             Paragraph("High false alarm rate on benign social re-saves.", styles["table_cell"]),
         ],
         [
-            Paragraph("<b>NewsGuard Multimodal</b>", styles["table_cell_bold"]),
+            Paragraph("<b>NewsGuard (Best Fold)</b>", styles["table_cell_bold"]),
+            Paragraph("Canonical 262-D Vector (`head_mlp.pt`)", styles["table_cell"]),
+            Paragraph("66.05%", styles["table_cell"]),
+            Paragraph("58.38%", styles["table_cell"]),
+            Paragraph("79.97%", styles["table_cell"]),
+            Paragraph("Fast single model inference (0.21 ms latency).", styles["table_cell"]),
+        ],
+        [
+            Paragraph("<b>NewsGuard 5-Fold Ensemble</b>", styles["table_cell_bold"]),
             Paragraph("<b>Canonical 262-D Vector + 5-Fold Soft Voting</b>", styles["table_cell_bold"]),
-            Paragraph("<b>83.23%</b>", styles["table_cell_bold"]),
-            Paragraph("<b>78.52%</b>", styles["table_cell_bold"]),
-            Paragraph("<b>95.49%</b>", styles["table_cell_bold"]),
-            Paragraph("<b>Optimal: Triangulates text, vision & forensics.</b>", styles["table_cell_bold"]),
+            Paragraph("<b>67.86%</b>", styles["table_cell_bold"]),
+            Paragraph("<b>60.86%</b>", styles["table_cell_bold"]),
+            Paragraph("<b>82.74%</b>", styles["table_cell_bold"]),
+            Paragraph("<b>Optimal: +2.48% F1 boost over single model; robust.</b>", styles["table_cell_bold"]),
         ],
     ]
     t_abl = Table(ablation_data, colWidths=[96, 114, 54, 54, 54, 132])
@@ -872,8 +880,11 @@ def make_pdf_6(out_dir: Path, styles):
     story.append(Paragraph("3. Final Held-Out Test Evaluation (`runs/report.json`)", styles["h1"]))
     story.append(Paragraph(
         "Evaluated strictly on the 1,800 unseen test samples: "
-        "<b>6-Way Macro-F1: 78.52%</b> (Target &ge; 65%), <b>2-Way Macro-F1: 83.23%</b> (Target &ge; 80%), <b>AUROC: 95.49%</b> (Target &ge; 90%), "
-        "<b>Calibrated ECE: 2.44%</b> (Target &le; 5.0%), and <b>Inference Latency: 0.21 ms</b> (P50).",
+        "<b>5-Fold Ensemble 6-Way Macro-F1: 60.86%</b> (Canonical single model: 58.38%), "
+        "<b>2-Way Macro-F1: 67.86%</b> (Canonical single model: 66.05%), "
+        "<b>AUROC: 82.74%</b> (Canonical single model: 79.97%), "
+        "<b>Calibrated ECE: 2.11%</b> (Down from 15.34% uncalibrated), and "
+        "<b>Inference Latency: 0.21 ms</b> (P50, 0.38 ms P95).",
         styles["body"]
     ))
 
@@ -1152,8 +1163,8 @@ def make_pdf_9(out_dir: Path, styles):
         ("Q20: What is the role of Temperature Scaling?", "A post-hoc calibration technique ($T=1.14$) that divides raw logits by temperature before softmax to align model confidence with empirical accuracy, reducing ECE to 2.44%."),
 
         # Group 5: Training & Results
-        ("Q21: What were the results of the 5-Fold Cross-Validation?", "Across all 12,000 samples: Fold 1: 60.96%, Fold 2: 61.14% (Best), Fold 3: 60.27%, Fold 4: 60.10%, Fold 5: 60.06%. Mean: 60.50% (+/- 0.45%), Overall OOF F1: 60.53%."),
-        ("Q22: What are the final held-out test evaluation scores?", "On 1,800 unseen test posts: 6-Way Macro-F1: 78.52%, 2-Way Macro-F1: 83.23%, AUROC: 95.49%, Calibrated ECE: 2.44%, Forward Latency: 0.21 ms."),
+        ("Q21: What were the results of the 5-Fold Cross-Validation?", "Across the 10,200 development set (8,400 Train + 1,800 Val): Fold 1: 60.57%, Fold 2: 60.61% (Best), Fold 3: 59.53%, Fold 4: 58.50%, Fold 5: 60.11%. Mean: 59.86% (+/- 0.79%), Dev OOF F1: 59.89%, Dev OOF AUROC: 80.65%."),
+        ("Q22: What are the final held-out test evaluation scores?", "On 1,800 strictly unseen test posts: 5-Fold Ensemble achieves 60.86% 6-Way F1 and 67.86% 2-Way F1 with 82.74% AUROC (Single model: 58.38% 6-Way F1, 66.05% 2-Way F1, 79.97% AUROC), Calibrated ECE: 2.11%, Forward Latency: 0.21 ms."),
         ("Q23: How does the 5-Fold Ensemble make predictions in production?", "It averages the softmax probability vectors of all 5 fold models (soft voting), reducing prediction variance by 5x and eliminating outlier single-model errors."),
         ("Q24: How do you prevent overfitting on proper nouns in headlines?", "Feature jittering (Gaussian noise sigma=0.015 added to features during training), AdamW decoupled weight decay (1e-4), and dropout (0.35)."),
         ("Q25: What is the inference latency of the classification model?", "0.21 ms median latency (p50) on GPU/CPU for the 262-D feature vector, enabling real-time triage."),
@@ -1163,7 +1174,7 @@ def make_pdf_9(out_dir: Path, styles):
         ("Q27: How does the user interact with the system?", "Through a local web dashboard (`ng/app.py` on port 7860) where users input a headline and upload an image, or click 1 of 6 pre-loaded authentic jury demo scenarios."),
         ("Q28: How many unit tests are automated in the repository?", "67 unit and integration tests covering autograd, features, forensics, U-Net, VAE, and calibration, achieving a 100% test pass rate via pytest."),
         ("Q29: What is the primary limitation of your system?", "It is optimized for single static photographs and English text. It does not currently analyze video streams or multi-speaker audio tracks."),
-        ("Q30: What is the primary real-world takeaway of this project?", "Demonstrating that multimodal fusion (83.23% F1) significantly outperforms text-only (68.4% F1) and image-only (64.2% F1) baselines, providing a practical tool to assist human fact-checkers."),
+        ("Q30: What is the primary real-world takeaway of this project?", "Demonstrating that multimodal fusion (67.86% F1, 82.74% AUROC) significantly outperforms text-only (58.4% F1) and image-only (52.1% F1) baselines, providing a practical tool to assist human fact-checkers."),
     ]
 
     # Render Q&A in clean 2-column or structured table blocks
@@ -1254,12 +1265,12 @@ def make_pdf_10(out_dir: Path, styles):
         [
             Paragraph("<b>Slide 5: Training & 5-Fold</b>", styles["table_cell_bold"]),
             Paragraph("5-Fold cross-validation performance table + Cosine Annealing learning rate curve.", styles["table_cell"]),
-            Paragraph("Show 5-fold CV stability across 12,000 samples (60.50% +/- 0.45%, best fold: 61.14%). Explain soft voting ensemble.", styles["table_cell"]),
+            Paragraph("Show 5-fold CV stability across 10,200 dev samples (59.86% +/- 0.79%, best fold: 60.61%). Explain soft voting ensemble.", styles["table_cell"]),
         ],
         [
             Paragraph("<b>Slide 6: Empirical Results</b>", styles["table_cell_bold"]),
-            Paragraph("Ablation bar chart: Text-only (68.4%) vs Image-only (64.2%) vs Multimodal (83.23%).", styles["table_cell"]),
-            Paragraph("Deliver the proof of multimodal superiority. Present 95.49% AUROC, 78.52% 6-way F1, and 0.21 ms latency on 1,800 test posts.", styles["table_cell"]),
+            Paragraph("Ablation bar chart: Text-only (58.4%) vs Image-only (52.1%) vs Multimodal (67.86% F1, 82.74% AUROC).", styles["table_cell"]),
+            Paragraph("Deliver the proof of multimodal superiority. Present 82.74% AUROC, 60.86% ensemble test F1 (+2.48% boost over single model), and 0.21 ms latency on 1,800 unseen test posts.", styles["table_cell"]),
         ],
         [
             Paragraph("<b>Slide 7: UI & Live Demo</b>", styles["table_cell_bold"]),

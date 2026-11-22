@@ -69,7 +69,7 @@ understanding_and_study_guide/
    - **Semantic Representation**: Uses frozen ResNet-50 for visual feature extraction and DistilBERT for headline embeddings.
    - **Cross-Attention Fusion**: A 4-head cross-attention transformer allows the headline to query spatial image regions, generating explainable attention heatmaps.
    - **Consistency Head**: A metric-learning projection head trained on contrastive matched vs. swapped pairs detects out-of-context caption reuse (77.8% test Macro-F1).
-   - **Stratified 5-Fold Ensemble Head**: 5-fold cross-validated dual-head MLP ensemble (`weights/head_mlp_fold0..4.pt`) trained with feature jittering ($\sigma = 0.015$) on all 12,000 samples; Out-Of-Fold Macro-F1 is **60.53%** (Mean: 60.50% $\pm$ 0.45%, Best fold: 61.14%) and reduces inference variance by $5\times$.
+   - **Stratified 5-Fold Ensemble Head**: 5-fold cross-validated dual-head MLP ensemble (`weights/head_mlp_fold0..4.pt`) trained with feature jittering ($\sigma = 0.015$) on the 10,200 development set (8,160 train / 2,040 val per fold); Dev Out-Of-Fold Macro-F1 is **59.89%** (Mean: 59.86% $\pm$ 0.79%, Best fold: 60.61%), and soft-voting ensemble on the 1,800 unseen test set achieves **60.86% Macro-F1** (67.86% 2-Way F1, 82.74% AUROC), reducing inference variance by $5\times$.
 
 3. **Calibration, Hierarchical Guardrails & Triage**:
    - Softmax logits are calibrated using post-hoc **Temperature Scaling** ($T=1.14$) on the validation set, reducing Expected Calibration Error (ECE) to 2.44%.

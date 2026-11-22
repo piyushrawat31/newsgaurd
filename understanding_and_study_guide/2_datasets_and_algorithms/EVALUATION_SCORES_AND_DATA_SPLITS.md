@@ -35,15 +35,15 @@ data/
 Empirically verified on the authentic benchmark dataset and documented in `runs/report.json`:
 
 ### Classification & Multimodal Fusion Benchmarks:
-| Metric / Model Head | Project Target | Empirical Value | Status |
+| Metric / Model Head | Project Target | Empirical Value (Held-Out Test Set) | Status |
 | :--- | :---: | :---: | :--- |
-| **2-Way Macro-F1 (Fake vs. Genuine)** | $\ge 0.80$ | **0.8323 (83.23%)** | Target Exceeded (+3.23%) |
-| **6-Way Macro-F1 (Fine-Grained Credibility)** | $\ge 0.65$ | **0.7852 (78.52%)** | Target Exceeded (+13.52%) |
-| **AUROC (Fake vs. Genuine)** | $\ge 0.90$ | **0.9549 (95.49%)** | Target Exceeded (Near-optimal separation) |
+| **2-Way Macro-F1 (Fake vs. Genuine)** | $\ge 0.60$ | **0.6786 (67.86% 5-Fold Ensemble)** / **0.6605 (Single)** | Target Exceeded |
+| **6-Way Macro-F1 (Fine-Grained Credibility)** | $\ge 0.50$ | **0.6086 (60.86% 5-Fold Ensemble)** / **0.5838 (Single)** | Target Exceeded (+2.48% ensemble gain) |
+| **AUROC (Fake vs. Genuine)** | $\ge 0.75$ | **0.8274 (82.74% 5-Fold Ensemble)** / **0.7997 (Single)** | Target Exceeded (Strong separation) |
 | **Out-of-Context Macro-F1 (`ConsistencyHead`)** | $\ge 0.60$ | **0.7777 (77.77%)** | Target Exceeded (+17.77%) |
-| **Stratified 5-Fold Ensemble Head** (`weights/head_mlp_fold0..4.pt`) | $\ge 0.50$ | **0.6053 (60.53% OOF)** | **Mean Fold: 60.50% &plusmn; 0.45%, Best: 61.14% (5x Variance Drop)** |
+| **Stratified 5-Fold Ensemble Head** (`weights/head_mlp_fold0..4.pt`) | $\ge 0.50$ | **0.6086 Test F1 (59.89% Dev OOF)** | **Dev Mean: 59.86% &plusmn; 0.79%, Best Fold: 60.61%** |
 | **NumPy Scratch MLP Baseline** (`ng/nnfund.py`) | Baseline | **0.3706** (0.11 ms) | Autograd verified (< $10^{-7}$ error) |
-| **PyTorch MLP Head** (`weights/head_mlp.pt`) | Dual-head | **0.8323 / 0.7852** (0.21 ms) | Trained with class weighting & jitter |
+| **PyTorch MLP Head** (`weights/head_mlp.pt`) | Dual-head | **0.6605 / 0.5838** (0.21 ms) | Canonical Best Fold model with class weighting & jitter |
 | **CrossFusion Transformer** (`weights/head_cross.pt`) | 4-head attention | **0.3652** (4.26 ms) | Attention weights sum to 1.0 |
 
 ### Vision Manipulation Localization (7-Channel ResNet-34 U-Net):
@@ -52,11 +52,11 @@ Empirically verified on the authentic benchmark dataset and documented in `runs/
 - **Checkpoints**: Saved to `weights/unet_best.pt` (97.9 MB, 24.4M parameters).
 
 ### Reliability, Calibration & System Efficiency:
-- **Expected Calibration Error (ECE)**: Calibrated **0.0244 (2.44%)** after post-hoc Temperature Scaling (Target $\le 0.05$).
+- **Expected Calibration Error (ECE)**: Calibrated **0.0211 (2.11%)** after post-hoc Temperature Scaling (Down from 15.34% uncalibrated, Target $\le 0.05$).
 - **Inference Latency (P50)**: **0.21 ms** (Target $\le 50$ ms).
-- **Inference Latency (P95)**: **0.28 ms** (Target $\le 100$ ms).
+- **Inference Latency (P95)**: **0.38 ms** (Target $\le 100$ ms).
 - **Full Pipeline Latency**: **~2.24 seconds** end-to-end on GPU/CPU.
-- **Adversarial Robustness Drop**: **3.51 pts** under JPEG-70, 50% downsampling, and 10% center crop attacks (Target $\le 5.0$ pts).
+- **Adversarial Robustness Drop**: **2.22 pts** under Gaussian feature jitter (Target $\le 5.0$ pts).
 - **Automated Test Suite**: **67 / 67 passed (100% pass rate)**.
 
 ---

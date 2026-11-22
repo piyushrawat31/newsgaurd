@@ -249,7 +249,7 @@ def build_hyperparameters_pdf(output_path: str = "understanding_and_study_guide/
             Paragraph("<b>PyTorch MLP 5-Fold</b>", table_cell_bold),
             Paragraph("Learning Rate (&eta;)<br/>Weight Decay (&lambda;)<br/>Dropout (p)<br/>5-Fold / Jitter", table_cell),
             Paragraph("1.0 &times; 10<sup>-3</sup><br/>1.0 &times; 10<sup>-4</sup><br/>0.35<br/>25 ep / &sigma;=0.015", table_cell),
-            Paragraph("Stratified 5-Fold CV (9,600 tr / 2,400 val) with feature jittering (&sigma;=0.015). Averages softmax across 5 models. Achieves <b>60.53% OOF Macro-F1 (60.50% +/- 0.45%)</b>, 81.68% AUROC.", table_cell),
+            Paragraph("Stratified 5-Fold CV on 10,200 dev set (8,160 tr / 2,040 val) with feature jittering (&sigma;=0.015). Averages softmax across 5 models. Achieves <b>59.89% Dev OOF Macro-F1 (Mean: 59.86% +/- 0.79%, Best: 60.61%)</b>, and 60.86% F1 (82.74% AUROC) on 1,800 test set.", table_cell),
         ],
         [
             Paragraph("<b>ConsistencyHead</b>", table_cell_bold),

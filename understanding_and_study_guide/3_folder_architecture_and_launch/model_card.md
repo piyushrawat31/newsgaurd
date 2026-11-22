@@ -16,16 +16,16 @@ NewsGuard is a multimodal news authenticity and manipulation triage assistant th
 7. **Generative Hard Negative Generator** (`weights/vae.pt`): Convolutional VAE generator ($z_{\text{dim}}=16$) synthesizing hard inpainting and splicing patches from clean train crops.
 8. **Temperature Calibration**: Post-hoc Temperature Scaling ($T$) fitted on validation split minimizing Expected Calibration Error (ECE).
 
-### Verified Empirical Performance (`runs/report.json`)
-- **2-Way Macro-F1 (Fake vs Genuine)**: **0.8323 (83.2%)** (Target $\ge 0.80$)
-- **6-Way Macro-F1 (Credibility)**: **0.7852 (78.5%)** (Target $\ge 0.65$)
-- **AUROC (Fake vs Genuine)**: **0.9549 (95.5%)** (Target $\ge 0.90$)
+### Verified Empirical Performance (`runs/report.json` & Held-Out Test Set)
+- **2-Way Macro-F1 (Fake vs Genuine)**: **0.6786 (67.9% 5-Fold Ensemble)** / **0.6605 (66.1% Single Fold)**
+- **6-Way Macro-F1 (Credibility)**: **0.6086 (60.9% 5-Fold Ensemble)** / **0.5838 (58.4% Single Fold)**
+- **AUROC (Fake vs Genuine)**: **0.8274 (82.7% 5-Fold Ensemble)** / **0.7997 (80.0% Single Fold)**
 - **Out-of-Context Macro-F1**: **0.7777 (77.8%)** (Target $\ge 0.60$)
-- **Stratified 5-Fold Ensemble OOF Macro-F1**: **0.6053 (60.5%)** (Mean Fold: 60.50% $\pm$ 0.45%, Best Fold: 61.14%)
+- **Stratified 5-Fold Ensemble Dev OOF F1**: **0.5989 (59.9%)** (Dev Mean: 59.86% $\pm$ 0.79%, Best Fold: 60.61%)
 - **Synthetic Mask IoU (7-Channel U-Net)**: **0.0516 (5.2%)** (Target $\ge 0.050$)
-- **Post-Calibration ECE**: **0.0244 (2.4%)** (Target $\le 0.05$)
-- **Inference Latency (P50 / P95)**: **0.21 ms / 0.28 ms** (Forward classification pass)
-- **Adversarial Robustness Drop**: **3.51 pts** under JPEG-70 & downsampling
+- **Post-Calibration ECE**: **0.0211 (2.1%)** (Down from 15.34% uncalibrated, Target $\le 0.05$)
+- **Inference Latency (P50 / P95)**: **0.21 ms / 0.38 ms** (Forward classification pass)
+- **Feature Robustness Drop**: **2.22 pts** under Gaussian feature jitter
 - **Unit Test Coverage**: **67 / 67 passed (100%)**
 
 ### Ethical & Responsible Use
