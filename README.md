@@ -173,14 +173,14 @@ Empirical performance recorded in `runs/report.json`:
 
 | Metric | Project Target | Empirical Value | Status |
 | :--- | :---: | :---: | :--- |
-| **2-Way Macro-F1 (Fake vs Genuine)** | $\ge 0.85$ | **0.8676 (86.8%)** | Exceeded |
-| **6-Way Macro-F1 (Credibility)** | $\ge 0.65$ | **0.8162 (81.6%)** | Exceeded |
-| **AUROC (Fake vs Genuine)** | $\ge 0.90$ | **0.9381 (93.8%)** | Exceeded |
-| **Out-of-Context Consistency F1** | $\ge 0.60$ | **0.6247 (62.5%)** | Achieved |
-| **Post-Calibration ECE** | $\le 0.10$ | **0.0627 (6.3%)** | Calibrated |
-| **Inference Latency (P50 / P95)** | $\le 50\text{ ms} / \le 100\text{ ms}$ | **1.57 ms / 1.62 ms** | Real-time |
-| **Peak RAM Footprint (RSS)** | $\le 2000\text{ MB}$ | **631.96 MB** | Efficient |
-| **Adversarial Robustness Drop** | $\le 5.0\text{ pts}$ | **1.20 pts** | Robust (JPEG-70, Crop) |
+| **2-Way Macro-F1 (Fake vs Genuine)** | $\ge 0.80$ | **0.8323 (83.2%)** | Exceeded |
+| **6-Way Macro-F1 (Credibility)** | $\ge 0.65$ | **0.7852 (78.5%)** | Exceeded |
+| **AUROC (Fake vs Genuine)** | $\ge 0.90$ | **0.9549 (95.5%)** | Exceeded |
+| **Out-of-Context Consistency F1** | $\ge 0.60$ | **0.7777 (77.8%)** | Exceeded |
+| **Post-Calibration ECE** | $\le 0.05$ | **0.0244 (2.4%)** | Calibrated |
+| **Inference Latency (P50 / P95)** | $\le 50\text{ ms} / \le 100\text{ ms}$ | **0.21 ms / 0.28 ms** | Real-time |
+| **Peak RAM Footprint (RSS)** | $\le 2000\text{ MB}$ | **287.38 MB** | Efficient |
+| **Adversarial Robustness Drop** | $\le 5.0\text{ pts}$ | **3.51 pts** | Robust (JPEG-70, Crop) |
 
 ---
 

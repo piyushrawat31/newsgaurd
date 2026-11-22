@@ -249,7 +249,7 @@ def build_hyperparameters_pdf(output_path: str = "understanding_and_study_guide/
             Paragraph("<b>PyTorch MLP 5-Fold</b>", table_cell_bold),
             Paragraph("Learning Rate (&eta;)<br/>Weight Decay (&lambda;)<br/>Dropout (p)<br/>5-Fold / Jitter", table_cell),
             Paragraph("1.0 &times; 10<sup>-3</sup><br/>1.0 &times; 10<sup>-4</sup><br/>0.35<br/>25 ep / &sigma;=0.015", table_cell),
-            Paragraph("Stratified 5-Fold CV (1,920 tr / 480 val) with feature jittering (&sigma;=0.015). Averages softmax across 5 models. Achieves <b>54.62% OOF Macro-F1 (+8.13% gain)</b>, 75.86% AUROC.", table_cell),
+            Paragraph("Stratified 5-Fold CV (9,600 tr / 2,400 val) with feature jittering (&sigma;=0.015). Averages softmax across 5 models. Achieves <b>60.53% OOF Macro-F1 (60.50% +/- 0.45%)</b>, 81.68% AUROC.", table_cell),
         ],
         [
             Paragraph("<b>ConsistencyHead</b>", table_cell_bold),
@@ -537,7 +537,7 @@ def build_hyperparameters_pdf(output_path: str = "understanding_and_study_guide/
         [
             Paragraph("<b>Empirical Metric</b>", table_cell_bold),
             Paragraph("Val F1: <b>43.63%</b>", table_cell),
-            Paragraph("OOF F1: <b>54.62%</b>", table_cell),
+            Paragraph("OOF F1: <b>60.53%</b>", table_cell),
             Paragraph("Val OOC F1: <b>74.72%</b>", table_cell),
             Paragraph("Val F1: <b>52.43%</b>", table_cell),
         ],

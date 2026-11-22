@@ -108,10 +108,10 @@ The data transformation from raw web data to production weights follows seven di
 
 ### Step 6: Supervised Model Training & Stratified 5-Fold Cross-Validation Ensembling
 * Execute **Stratified 5-Fold Cross-Validation** via `scripts/train_kfold.py`:
-  * Divides samples into 5 stratified partitions balanced across all 6 credibility classes.
+  * Divides all 12,000 samples into 5 stratified partitions balanced across all 6 credibility classes (9,600 train / 2,400 val per fold).
   * Trains 5 distinct `MLPHead` networks using AdamW with cosine annealing and feature jittering ($\sigma = 0.015$) to prevent memorization of proper nouns.
   * Saves all 5 fold checkpoints: `weights/head_mlp_fold0.pt` through `weights/head_mlp_fold4.pt`.
-  * **Out-of-Fold (OOF) Macro-F1 reaches 54.62%** (an **+8.13% gain** over the single-split model), with 54.42% accuracy and 75.86% AUROC.
+  * **Out-of-Fold (OOF) Macro-F1 reaches 60.53%** (Mean fold Macro-F1: 60.50% $\pm$ 0.45%, Best fold: 61.14%), with 60.45% accuracy and 81.68% AUROC.
   * In production (`ng/pipeline.py`), the `Analyzer` loads all 5 fold heads and averages their softmax probabilities:
     $$\bar{P}(y = c \mid x) = \frac{1}{5}\sum_{k=0}^4 P_k(y = c \mid x)$$
     reducing prediction variance by $5\times$ and eliminating single-split outlier classifications.
@@ -138,7 +138,7 @@ Every model component in NewsGuard is designed for a specific mathematical purpo
 | Model Architecture | Saved Checkpoint | Input Data Features | Input Dimension | Target Label / Output | Primary Role |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | **NumPy Baseline MLP** | `weights/baseline_numpy.npz` | `image_pca` (128) + `text_tfidf` (128) + `forensic_stats` (6) | **262-D** | 6-way authenticity class (`label6`) | From-scratch benchmark proving neural fundamentals without PyTorch |
-| **PyTorch Dual-Head MLP (5-Fold Ensemble)** | `weights/head_mlp.pt` & `weights/head_mlp_fold0..4.pt` | `image_pca` (128) + `text_tfidf` (128) + `forensic_stats` (6) | **262-D** | Dual output: 6-way authenticity + 2-way binary credibility | 5-Fold Stratified Ensemble; 54.62% OOF Macro-F1, 75.86% AUROC; 5x variance reduction |
+| **PyTorch Dual-Head MLP (5-Fold Ensemble)** | `weights/head_mlp.pt` & `weights/head_mlp_fold0..4.pt` | `image_pca` (128) + `text_tfidf` (128) + `forensic_stats` (6) | **262-D** | Dual output: 6-way authenticity + 2-way binary credibility | 5-Fold Stratified Ensemble; 60.53% OOF Macro-F1, 81.68% AUROC; 5x variance reduction |
 | **ConsistencyHead** | `weights/head_consistency.pt` | ResNet pooled vector (2048) + DistilBERT `[CLS]` (768) | **2048-D + 768-D** | Binary match vs. swapped (`0` = matched, `1` = out-of-context) | Detects authentic images paired with fabricated or misleading headlines |
 | **CrossFusion Transformer** | `weights/head_cross.pt` | DistilBERT text tokens + ResNet spatial tokens | **$768\text{-D}$ & $49 \times 2048\text{-D}$** | 6-way authenticity + cross-attention alignment weights | Deep contextual alignment between specific image regions and text words |
 | **7-Channel U-Net** | `weights/unet_best.pt` | 3 RGB + 1 ELA + 3 SRM channels at $384 \times 384$ | **$(7, 384, 384)$** | Pixel-level binary tampering mask | Localizes spliced, copy-moved, or inpainted visual forgery regions |

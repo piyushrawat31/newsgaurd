@@ -261,7 +261,7 @@ def build_guide_pdf(output_path: str = "understanding_and_study_guide/2_datasets
         ("Step 3: Leak-Free Grouped Splitting via pHash", "Computes 64-bit DCT perceptual hashes. Clusters images with Hamming distance <= 6 into unified clusters. Applies <code>grouped_split()</code>: <b>70% Train (8,400), 15% Val (1,800), 15% Test (1,800)</b>. Near-duplicates never cross split boundaries."),
         ("Step 4: Contrastive Swapped Pair Construction", "Generates 12,000 image-caption pairs in <code>data/demo/swapped_pairs.csv</code>: 6,000 matched pairs (match=1) and 6,000 swapped out-of-context headlines (match=0) from different posts within the same split."),
         ("Step 5: High-Dimensional Feature Precomputation", "Extracts ResNet-50 2048-D pooled vectors, 49x2048 patch tokens, DistilBERT 768-D [CLS] vectors, and 6-D forensic stats (ELA variance + SRM residuals). Fits PCA (128-D) and TF-IDF SVD (128-D) <b>strictly on the 8,400 train samples only</b>."),
-        ("Step 6: Stratified 5-Fold Cross-Validation Ensembling", "Executes Stratified 5-Fold CV (1,920 train / 480 val per fold) with feature jittering. Saves <code>weights/head_mlp_fold0..4.pt</code>. Achieves <b>54.62% OOF Macro-F1 (+8.13% gain)</b>, ensembled via soft voting during live triage."),
+        ("Step 6: Stratified 5-Fold Cross-Validation Ensembling", "Executes Stratified 5-Fold CV (9,600 train / 2,400 val per fold) with feature jittering. Saves <code>weights/head_mlp_fold0..4.pt</code>. Achieves <b>60.53% OOF Macro-F1 (60.50% +/- 0.45%)</b>, ensembled via soft voting during live triage."),
         ("Step 7: Calibration, Hierarchical Guardrails & Test Evaluation", "Fits temperature scaling (T=1.14) via L-BFGS. Deploys hierarchical guardrails (consistency >= 0.70 & clean forensics protect true news). Evaluates test metrics to <code>runs/report.json</code>."),
     ]
     pipe_table_data = [[Paragraph(f"<b>{step}</b>", table_cell), Paragraph(desc, table_cell)] for step, desc in pipeline_steps]
@@ -330,7 +330,7 @@ def build_guide_pdf(output_path: str = "understanding_and_study_guide/2_datasets
             Paragraph("<code>weights/head_mlp.pt</code><br/><code>head_mlp_fold0..4.pt</code>", table_cell),
             Paragraph("<b>262-D</b><br/>Image PCA (128) + Text TF-IDF (128) + Forensic Stats (6)", table_cell),
             Paragraph("Dual: 6-way authenticity + 2-way binary credibility", table_cell),
-            Paragraph("Production 5-fold ensemble triage; 54.62% OOF Macro-F1, 75.86% AUROC; 5x variance reduction.", table_cell),
+            Paragraph("Production 5-fold ensemble triage; 60.53% OOF Macro-F1, 81.68% AUROC; 5x variance reduction.", table_cell),
         ],
         [
             Paragraph("<b>ConsistencyHead</b>", table_cell_bold),

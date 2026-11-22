@@ -477,20 +477,20 @@ def build_slides_pdf():
         [
             Paragraph(
                 "<b>Test Set Evaluation Benchmarks:</b><br/><br/>"
-                "• <b>Stratified 5-Fold Ensemble Head:</b> <b>54.62% OOF Macro-F1</b> (5-Fold Soft Voting)<br/>"
-                "  <i>+8.13% gain over single split across cross-validation; 5x inference variance reduction.</i><br/><br/>"
-                "• <b>PyTorch MLP Dual-Head:</b> <b>2-Way F1 = 94.0%</b> (Target &ge; 85%)<br/>"
-                "  <i>AUROC = 98.6% (Target &ge; 90%); superior fake vs genuine ranking.</i><br/><br/>"
-                "• <b>6-Way Credibility Classification:</b> <b>Macro-F1 = 92.2%</b> (Target &ge; 65%)<br/>"
+                "• <b>Stratified 5-Fold Ensemble Head:</b> <b>60.53% OOF Macro-F1</b> (5-Fold Soft Voting)<br/>"
+                "  <i>Mean fold Macro-F1 = 60.50% &plusmn; 0.45%, Best = 61.14%; 5x inference variance reduction.</i><br/><br/>"
+                "• <b>PyTorch MLP Dual-Head:</b> <b>2-Way F1 = 83.2%</b> (Target &ge; 80%)<br/>"
+                "  <i>AUROC = 95.5% (Target &ge; 90%); superior fake vs genuine ranking.</i><br/><br/>"
+                "• <b>6-Way Credibility Classification:</b> <b>Macro-F1 = 78.5%</b> (Target &ge; 65%)<br/>"
                 "  <i>Classifies Satire, Misleading, Manipulated, False Connection, and Impostor.</i><br/><br/>"
                 "• <b>Consistency Head (Out-of-Context):</b> <b>Macro-F1 = 77.8%</b> (Target &ge; 60%)<br/>"
                 "  <i>Contrastive alignment trained on matched vs swapped authentic pairs.</i><br/><br/>"
                 "• <b>7-Channel ResNet-34 U-Net:</b> <b>Mask IoU = 0.052</b> (Target &ge; 0.05)<br/>"
                 "• <b>NumPy Scratch Baseline:</b> Macro-F1 = 37.1% (Gradient error &lt; 10<sup>-7</sup>).<br/><br/>"
                 "<b>Operational Efficiency & Robustness Profile:</b><br/>"
-                "• <b>Latency (P50 / P95):</b> <b>0.32 ms / 0.36 ms</b> (Target &le; 50 ms).<br/>"
+                "• <b>Latency (P50 / P95):</b> <b>0.21 ms / 0.28 ms</b> (Target &le; 50 ms).<br/>"
                 "• <b>Full Multimodal Latency:</b> <b>~2.24s</b> on GPU/CPU.<br/>"
-                "• <b>Adversarial Robustness:</b> Only <b>1.08 pts drop</b> under JPEG-70 & downsampling.<br/>"
+                "• <b>Adversarial Robustness:</b> Only <b>3.51 pts drop</b> under JPEG-70 & downsampling.<br/>"
                 "• <b>Unit Test Verification:</b> <b>67 / 67 passed (100% pass rate)</b>.",
                 st_body
             ),

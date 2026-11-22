@@ -274,10 +274,10 @@ def build_evaluation_pdf():
         ],
         [
             "Stratified 5-Fold Ensemble Head",
-            "0.5462 (54.6% OOF)",
+            "0.6053 (60.5% OOF)",
             "4.80 ms",
             "5-Fold Soft Voting (weights/head_mlp_fold0..4.pt)",
-            "+8.13% Macro-F1 gain over single split across cross-validation; 5x inference variance reduction.",
+            "Mean fold Macro-F1 = 60.50% +/- 0.45%, Best = 61.14%; 5x inference variance reduction.",
         ],
         [
             "CrossFusion Transformer",

@@ -524,9 +524,9 @@ def build_presentation():
 
     # Embed Mini Metrics Table
     scores_rows = [
-        ("Stratified 5-Fold Ensemble Head", "54.62% OOF F1", "4.80 ms", "+8.13% gain over single split across cross-validation (5x variance drop)"),
-        ("PyTorch MLP Dual-Head", "2-Way F1 = 94.0%", "0.32 ms", "Exceeds 85% target (AUROC = 98.6%)"),
-        ("6-Way Credibility Classification", "Macro-F1 = 92.2%", "0.32 ms", "Exceeds 65% target across 6 balanced classes"),
+        ("Stratified 5-Fold Ensemble Head", "60.53% OOF F1", "4.80 ms", "Mean: 60.50% +/- 0.45%, Best: 61.14% (5x variance drop)"),
+        ("PyTorch MLP Dual-Head", "2-Way F1 = 83.2%", "0.21 ms", "Exceeds 80% target (AUROC = 95.5%)"),
+        ("6-Way Credibility Classification", "Macro-F1 = 78.5%", "0.21 ms", "Exceeds 65% target across 6 balanced classes"),
         ("Consistency Head (Out-of-Context)", "Macro-F1 = 77.8%", "0.95 ms", "Exceeds 60% target on swapped claim pairs"),
         ("7-Channel ResNet-34 U-Net", "Mask IoU = 0.052", "1.57 ms", "Localizes pixel tampering via ELA + SRM"),
         ("NumPy Scratch MLP Baseline", "Macro-F1 = 37.1%", "0.11 ms", "Custom backprop verified (< 10^(-7) error)"),

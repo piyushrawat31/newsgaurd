@@ -26,7 +26,7 @@ This guide provides an exhaustive mathematical and architectural reference for t
 | | Weight Decay ($\lambda$) | $1.0 \times 10^{-4}$ | Decoupled weight decay penalizes large weights directly without interfering with gradient moments. |
 | | Dropout ($p$) | $0.35$ | Injected after hidden layers (512, 256, 128); prevents co-adaptation of features on tabular projections. |
 | | Epochs ($E$) | $25$ | Cosine Annealing learning rate scheduler decays learning rate smoothly over 25 epochs. |
-| | Batch Size ($B$) | $32$ | High gradient frequency balances training speed and gradient variance across 1,920 fold samples. |
+| | Batch Size ($B$) | $32$ | High gradient frequency balances training speed and gradient variance across 9,600 fold samples. |
 | | Cross-Validation ($K$) | $5$ Folds | Stratified 5-Fold CV partitions samples into 5 balanced folds with zero data leakage. |
 | | Feature Jittering ($\sigma$) | $0.015$ | Gaussian feature perturbation added during training to prevent memorization of proper nouns. |
 | | Ensemble Aggregation | Soft Voting | Averages softmax probabilities across all 5 fold heads: $\bar{P}(y=c \mid x) = \frac{1}{5}\sum_{k=0}^4 P_k(y=c \mid x)$. |
@@ -149,5 +149,5 @@ Raw Cache: [vecs (2048), patches (49x2048), text_cls (768), text_tfidf (128), im
 | **Hidden Block 2** | Linear(256, 128) + ReLU + Drop(0.3) | Linear(512, 256) + ReLU + Drop(0.35) | LayerNorm(256) | Dropout(0.1) + LayerNorm(256) |
 | **Hidden Block 3** | Linear(128, 64) + ReLU | Linear(256, 128) + ReLU + Drop(0.35) | Cosine Sim + Concat | Linear(256, 512) + ReLU + Linear(512, 256) |
 | **Output Layer** | Linear(64, 6) | Head 1: Linear(128, 6)<br/>Head 2: Linear(128, 2) | Linear(514, 2) | Head 1: Linear(256, 6)<br/>Head 2: Linear(256, 2) |
-| **Macro-F1 (OOF/Val)** | **43.63%** | **54.62% (5-Fold Ensemble OOF)** | **74.72%** | **52.43%** |
+| **Macro-F1 (OOF/Val)** | **43.63%** | **60.53% (5-Fold Ensemble OOF)** | **74.72%** | **52.43%** |
 | **Forward Latency**| **0.27 ms** | **1.03 ms** (single) / **4.8 ms** (5-fold) | **2.21 ms** | **4.29 ms** |
