@@ -1244,7 +1244,7 @@ def make_pdf_10(out_dir: Path, styles):
         [Paragraph("<b>Slide # & Title</b>", styles["table_cell_header"]), Paragraph("<b>Visual Elements & Diagram Embedded</b>", styles["table_cell_header"]), Paragraph("<b>Core Concepts & Speaking Points (What to Say)</b>", styles["table_cell_header"])],
         [
             Paragraph("<b>Slide 1: Title & Overview</b>", styles["table_cell_bold"]),
-            Paragraph("Project badge, student name (Piyush Rawat), hardware specs (GTX 1650 4GB).", styles["table_cell"]),
+            Paragraph("Project title badge, hardware specifications (GTX 1650 4GB), and system overview.", styles["table_cell"]),
             Paragraph("Introduce the project as an offline multimodal triage system that combats multimodal disinformation using deep learning.", styles["table_cell"]),
         ],
         [
