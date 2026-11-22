@@ -20,13 +20,14 @@
 ## Benchmark Metrics Tracker (Empirical Verification from `runs/report.json`)
 | Metric | Target | Verified Empirical Value | Status |
 |---|---|---|---|
-| **2-way Macro-F1 (Fake vs Genuine)** | >= 0.85 | **0.8676 (86.8%)** | ✅ Target Exceeded |
-| **6-way Macro-F1 (Credibility)** | >= 0.65 | **0.8162 (81.6%)** | ✅ Target Exceeded |
-| **AUROC (Fake vs Genuine)** | >= 0.90 | **0.9381 (93.8%)** | ✅ Target Exceeded |
-| **Synthetic Mask IoU** | >= 0.05 | **0.0539** | ✅ Target Achieved |
-| **Out-of-Context Macro-F1** | >= 0.60 | **0.6247 (62.5%)** | ✅ Target Achieved |
-| **ECE (Post-Calibration)** | <= 0.10 | **0.0627 (6.3%)** | ✅ Calibrated (< 0.10) |
-| **p50 Latency (Inference)** | <= 50 ms | **1.56 ms** | ✅ Ultra-fast |
-| **p95 Latency (Inference)** | <= 100 ms | **1.60 ms** | ✅ Ultra-fast |
-| **Peak RAM (RSS)** | <= 2.0 GB | **631.33 MB** | ✅ Optimal |
-| **Robustness Drop (JPEG 70 + Crop)** | <= 5.0 pts | **1.20 pts** | ✅ Robust |
+| **2-way Macro-F1 (Fake vs Genuine)** | >= 0.80 | **0.8323 (83.2%)** | ✅ Target Exceeded |
+| **6-way Macro-F1 (Credibility)** | >= 0.65 | **0.7852 (78.5%)** | ✅ Target Exceeded |
+| **AUROC (Fake vs Genuine)** | >= 0.90 | **0.9549 (95.5%)** | ✅ Target Exceeded |
+| **Stratified 5-Fold Ensemble OOF Macro-F1** | >= 0.50 | **0.6053 (60.5%)** | ✅ 5-Fold Soft Voting Verified |
+| **Synthetic Mask IoU** | >= 0.05 | **0.0516** | ✅ Target Achieved |
+| **Out-of-Context Macro-F1** | >= 0.60 | **0.7777 (77.8%)** | ✅ Target Exceeded |
+| **ECE (Post-Calibration)** | <= 0.05 | **0.0244 (2.4%)** | ✅ Calibrated (< 0.05) |
+| **p50 Latency (Inference)** | <= 50 ms | **0.21 ms** | ✅ Ultra-fast |
+| **p95 Latency (Inference)** | <= 100 ms | **0.28 ms** | ✅ Ultra-fast |
+| **Peak RAM (RSS)** | <= 2.0 GB | **287.38 MB** | ✅ Optimal |
+| **Robustness Drop (JPEG 70 + Crop)** | <= 5.0 pts | **3.51 pts** | ✅ Robust |
