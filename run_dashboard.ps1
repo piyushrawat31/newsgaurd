@@ -8,8 +8,8 @@ $pyCmd = $null
 if (Get-Command py -ErrorAction SilentlyContinue) {
     $pyCmd = "py"
     & py -3.12 -m ng.app @args
-} elseif (Test-Path "C:\Users\hp\AppData\Local\Programs\Python\Python312\python.exe") {
-    & "C:\Users\hp\AppData\Local\Programs\Python\Python312\python.exe" -m ng.app @args
+} elseif (Test-Path "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe") {
+    & "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m ng.app @args
 } else {
     & python -m ng.app @args
 }

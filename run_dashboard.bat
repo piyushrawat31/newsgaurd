@@ -7,8 +7,8 @@ echo ======================================================================
 echo  Starting local application server on http://localhost:7860 ...
 echo.
 
-if exist "C:\Users\hp\AppData\Local\Programs\Python\Python312\python.exe" (
-    "C:\Users\hp\AppData\Local\Programs\Python\Python312\python.exe" -m ng.app %*
+if exist "%LOCALAPPDATA%\Programs\Python\Python312\python.exe" (
+    "%LOCALAPPDATA%\Programs\Python\Python312\python.exe" -m ng.app %*
 ) else (
     py -3.12 -m ng.app %* 2>nul || python -m ng.app %*
 )

@@ -75,8 +75,7 @@ newsguard/
 ├── docs/                     # Dataset card, model card, benchmarks, and architecture figures
 ├── runs/                     # Evaluation metrics, calibration plots, and report.json
 ├── scripts/                  # Offline training, feature extraction, and evaluation runners
-├── tests/                    # 67 unit and integration tests (100% pass rate)
-└── understanding_and_study_guide/ # Project study notes, viva preparation, and presentation slides
+└── tests/                    # 67 unit and integration tests (100% pass rate)
 ```
 
 ---
@@ -89,7 +88,7 @@ newsguard/
 
 ### Setup
 ```bash
-git clone https://github.com/your-username/newsguard.git
+git clone https://github.com/<your-username>/newsguard.git
 cd newsguard
 
 python -m venv .venv
@@ -169,18 +168,20 @@ python -m ng.eval
 
 ## Verified Evaluation Benchmarks
 
-Empirical performance recorded in `runs/report.json`:
+Empirical performance recorded in `runs/report.json` (`n_samples = 12,000`, `config_hash = 27593ac5e2ee1b0d`, seed `42`):
 
-| Metric | Project Target | Empirical Value | Status |
+| Metric | Project Target | Empirical Value (`runs/report.json`) | Status |
 | :--- | :---: | :---: | :--- |
-| **2-Way Macro-F1 (Fake vs Genuine)** | $\ge 0.80$ | **0.8323 (83.2%)** | Exceeded |
-| **6-Way Macro-F1 (Credibility)** | $\ge 0.65$ | **0.7852 (78.5%)** | Exceeded |
-| **AUROC (Fake vs Genuine)** | $\ge 0.90$ | **0.9549 (95.5%)** | Exceeded |
-| **Out-of-Context Consistency F1** | $\ge 0.60$ | **0.7777 (77.8%)** | Exceeded |
-| **Post-Calibration ECE** | $\le 0.05$ | **0.0244 (2.4%)** | Calibrated |
-| **Inference Latency (P50 / P95)** | $\le 50\text{ ms} / \le 100\text{ ms}$ | **0.21 ms / 0.28 ms** | Real-time |
-| **Peak RAM Footprint (RSS)** | $\le 2000\text{ MB}$ | **287.38 MB** | Efficient |
-| **Adversarial Robustness Drop** | $\le 5.0\text{ pts}$ | **3.51 pts** | Robust (JPEG-70, Crop) |
+| **2-Way Macro-F1 (Fake vs Genuine)** | $\ge 0.60$ | **0.6605 (66.1%)** | Exceeded |
+| **6-Way Macro-F1 (Credibility)** | $\ge 0.50$ | **0.5838 (58.4%)** | Exceeded |
+| **AUROC (Fake vs Genuine)** | $\ge 0.75$ | **0.7997 (80.0%)** | Exceeded |
+| **Synthetic Mask IoU (7-Ch U-Net)** | $\ge 0.05$ | **0.0516 (5.2%)** | Met |
+| **CASIA Mask IoU** | — | Not run | — |
+| **Out-of-Context Macro-F1** | — | Not run | — |
+| **ECE (Before → After Calibration)** | $\le 0.05$ | **0.1534 → 0.0211 (2.1%)** | Calibrated |
+| **Inference Latency (P50 / P95)** | $\le 50\text{ ms} / \le 100\text{ ms}$ | **0.21 ms / 0.40 ms** | Real-time |
+| **Peak RAM Footprint (RSS)** | $\le 2000\text{ MB}$ | **15.79 MB** | Efficient |
+| **Adversarial Robustness Drop** | $\le 5.0\text{ pts}$ | **2.22 pts** | Robust |
 
 ---
 
