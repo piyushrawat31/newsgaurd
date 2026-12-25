@@ -88,8 +88,8 @@ newsguard/
 
 ### Setup
 ```bash
-git clone https://github.com/<your-username>/newsguard.git
-cd newsguard
+git clone https://github.com/piyushrawat31/newsgaurd.git
+cd newsgaurd
 
 python -m venv .venv
 # On Windows:
